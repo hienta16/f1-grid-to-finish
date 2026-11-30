@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+<title id="title">Grid to Finish — proposed dashboard layout</title>
+<desc id="desc">A wireframe with a large illustrated Formula-style car in the middle, four KPI callouts, season and constructor filters, and three empty chart panels. The dashes indicate uncalculated values.</desc>
+<defs>
+  <linearGradient id="body" x1="0" y1="0" x2="0.1" y2="1"><stop stop-color="#ff5a51"/><stop offset=".45" stop-color="#dc272c"/><stop offset="1" stop-color="#940d22"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#454a50"/><stop offset=".65" stop-color="#16191c"/><stop offset="1" stop-color="#101113"/></linearGradient>
+  <radialGradient id="tire" cx=".35" cy=".3" r=".72"><stop stop-color="#53565a"/><stop offset=".62" stop-color="#282b2e"/><stop offset="1" stop-color="#101114"/></radialGradient>
+  <linearGradient id="floor" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8e9e7"/></linearGradient>
+  <filter id="shadow" x="-25%" width="150%" y="-50%" height="200%"><feGaussianBlur stdDeviation="13"/></filter>
+  <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#d6d8d6" stroke-width=".7"/></pattern>
+  <style>.sans{font-family:Arial,Helvetica,sans-serif}.label{font:600 12px Arial;letter-spacing:1.4px;fill:#777e81}.small{font:14px Arial;fill:#525a60}.heading{font:700 19px Arial;fill:#252a30}.value{font:700 28px Arial;fill:#22272a}.panel{fill:#fff;stroke:#d4d8db;stroke-width:1}.line{stroke:#b9bdc0;stroke-width:1.2;fill:none}.nav{font:600 14px Arial;fill:#c4c8ca}</style>
+</defs>
+<rect width="1440" height="900" fill="#f0f1ef"/>
+<rect width="1440" height="82" fill="#16191d"/>
+<path d="M36 24h9l-10 34h-9zM51 24h9L50 58h-9zM66 24h9L65 58h-9z" fill="#f23e42"/>
+<text class="sans" x="92" y="39" font-size="21" font-weight="800" fill="#fff" letter-spacing="1.5">GRID TO FINISH</text>
+<text class="sans" x="92" y="58" font-size="11" fill="#b6babe" letter-spacing="2">FORMULA RACE ANALYTICS</text>
+<text class="nav" x="603" y="46" fill="#fff">01 / OVERVIEW</text><rect x="598" y="65" width="130" height="3" rx="1" fill="#f23e42"/>
+<text class="nav" x="779" y="46">02 / RACE EXPLORER</text>
+<rect x="1167" y="24" width="234" height="34" rx="3" fill="#292e33" stroke="#454b51"/>
+<text class="sans" x="1284" y="46" font-size="12" font-weight="bold" text-anchor="middle" fill="#fff" letter-spacing="1.3">DESIGN CONCEPT · NO DATA</text>
+<text x="39" y="133" class="sans" font-size="36" font-weight="800" fill="#20252a">Does pole position tell the whole story?</text>
+<text x="40" y="158" class="small">Explore grid-to-finish performance across Grand Prix seasons.</text>
+<g transform="translate(991 105)"><rect width="183" height="55" rx="4" fill="white" stroke="#d4d8db"/><text x="14" y="18" class="label">SEASON</text><text x="14" y="41" class="heading">2014–2023</text><path d="m160 33 6 7 6-7" stroke="#666" fill="none" stroke-width="2"/></g>
+<g transform="translate(1186 105)"><rect width="215" height="55" rx="4" fill="white" stroke="#d4d8db"/><text x="14" y="18" class="label">CIRCUIT</text><text x="14" y="41" class="heading">All circuits</text><path d="m192 33 6 7 6-7" stroke="#666" fill="none" stroke-width="2"/></g>
+<rect x="40" y="181" width="1360" height="54" rx="4" fill="#fff" stroke="#d4d8db"/>
+<text x="58" y="214" class="label">CONSTRUCTOR</text>
+<g><rect x="189" y="190" width="184" height="36" rx="3" fill="#22272c" stroke="#22272c"/><text class="sans" x="281" y="213" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">All teams</text></g><g><rect x="387" y="190" width="184" height="36" rx="3" fill="#f6f7f6" stroke="#e0e3e3"/><text class="sans" x="479" y="213" font-size="14" font-weight="bold" fill="#4b5053" text-anchor="middle">Ferrari</text></g><g><rect x="585" y="190" width="184" height="36" rx="3" fill="#f6f7f6" stroke="#e0e3e3"/><text class="sans" x="677" y="213" font-size="14" font-weight="bold" fill="#4b5053" text-anchor="middle">McLaren</text></g><g><rect x="783" y="190" width="184" height="36" rx="3" fill="#f6f7f6" stroke="#e0e3e3"/><text class="sans" x="875" y="213" font-size="14" font-weight="bold" fill="#4b5053" text-anchor="middle">Mercedes</text></g><g><rect x="981" y="190" width="184" height="36" rx="3" fill="#f6f7f6" stroke="#e0e3e3"/><text class="sans" x="1073" y="213" font-size="14" font-weight="bold" fill="#4b5053" text-anchor="middle">Red Bull</text></g><g><rect x="1179" y="190" width="184" height="36" rx="3" fill="#f6f7f6" stroke="#e0e3e3"/><text class="sans" x="1271" y="213" font-size="14" font-weight="bold" fill="#4b5053" text-anchor="middle">Other teams</text></g>
+<rect x="40" y="252" width="1360" height="365" rx="6" fill="url(#floor)" stroke="#d4d8db"/>
+<rect x="41" y="253" width="1358" height="363" rx="6" fill="url(#grid)" opacity=".4"/>
+<text x="66" y="281" class="label">01 / RACE GARAGE</text><text x="66" y="301" class="small">Generic concept car — not a historical team livery</text>
+<ellipse cx="720" cy="523" rx="416" ry="25" fill="#16191d" opacity=".24" filter="url(#shadow)"/>
+<!-- custom illustrated open-wheel car -->
+<g transform="translate(299 341) scale(1.06)">
+  <!-- far side wheels -->
+  <ellipse cx="179" cy="110" rx="51" ry="57" fill="#202327" stroke="#111" stroke-width="5"/>
+  <ellipse cx="685" cy="104" rx="54" ry="65" fill="#202327" stroke="#111" stroke-width="5"/>
+  <!-- suspension and floor -->
+  <path d="M104 142L194 119l118 20M572 144l116-46M160 169l112-31M588 142l106 20" stroke="#151719" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <path d="M101 161l172-18 292-3 186-15 9 38-92 11-409 6-157-7Z" fill="#202428"/>
+  <!-- front wing -->
+  <path d="M0 149l104-13 65 8-9 19-141 14-21-8Z" fill="url(#metal)" stroke="#151719" stroke-width="3"/>
+  <path d="M7 140l90-14 68 8-2 11-124 13-33-5Z" fill="#d92830"/>
+  <path d="M3 133l17-4 2 37-17 8Z" fill="#25282b"/><path d="M131 129l20 2 8 27-18 4Z" fill="#181b1d"/>
+  <!-- sculpted body from nose to rear -->
+  <path d="M46 137 143 121 267 100 320 80 376 70 420 27 470 27 507 56 556 80 645 95 708 119 733 145 698 158 365 163 243 147 145 142 47 150Z" fill="url(#body)" stroke="#6e1822" stroke-width="2.5"/>
+  <path d="M50 136 147 122 279 101 335 77 374 72 418 30 469 30 504 57 530 70 458 63 381 88 299 112 152 135Z" fill="#ff8a7e" opacity=".5"/>
+  <!-- sidepod -->
+  <path d="M292 128Q315 96 380 93L451 72 474 77 541 94 608 116 650 140 562 151 355 153Z" fill="#c91e2b" stroke="#891725" stroke-width="2"/>
+  <path d="M299 127 364 109 428 96 452 78 469 78 520 96 509 111 438 117 359 145Z" fill="#ee4342"/>
+  <path d="M341 133 372 115 424 104 430 112 389 133Z" fill="#24262a"/><path d="M548 103l58 18 14 14-48-9Z" fill="#6f101e"/>
+  <path d="M258 149 356 151 550 150 674 142 698 158 361 166 246 154Z" fill="#34383b"/>
+  <!-- cockpit, halo, airbox -->
+  <path d="M365 77Q387 57 412 57H452L472 78 447 88 404 88Z" fill="#272a2c"/>
+  <ellipse cx="416" cy="65" rx="15" ry="12" fill="#e5e8e5" stroke="#2c2f30" stroke-width="3"/>
+  <path d="M389 79 397 52 429 46 449 64 459 79" stroke="#222529" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M424 31Q434 11 453 12l26 16-8 19-42-9Z" fill="#d62c2f" stroke="#751621" stroke-width="2"/>
+  <ellipse cx="451" cy="25" rx="12" ry="6" fill="#24282b"/>
+  <!-- rear wing -->
+  <path d="M678 73l11-68 14-4 8 79Z" fill="#262a2c"/>
+  <path d="M670 8l109 0 7 16-110 9Z" fill="url(#metal)" stroke="#181b1e" stroke-width="2"/>
+  <path d="M672 11h107l3 6-108 6Z" fill="#d92830"/>
+  <path d="M766 3h19v83l-13 4-7-64Z" fill="#d62b33" stroke="#76202a" stroke-width="2"/>
+  <!-- detail lines -->
+  <path d="m271 107 50-14 15-2-28 13-40 9m235-34 78 22 39 24" stroke="#fbb5a7" stroke-width="1.5" opacity=".75" fill="none"/>
+  <text class="sans" font-size="22" font-weight="800" font-style="italic" x="466" y="134" fill="#fff" letter-spacing="2">GTF</text>
+  <text class="sans" font-size="12" font-weight="800" x="226" y="125" fill="#fff">01</text>
+  <!-- near wheels -->
+  <g transform="translate(175 147)"><ellipse rx="53" ry="58" fill="url(#tire)" stroke="#141618" stroke-width="5"/><ellipse rx="43" ry="48" fill="none" stroke="#62656a" stroke-width="2"/><ellipse rx="36" ry="41" fill="#222629" stroke="#a0a3a2" stroke-width="2"/><ellipse rx="28" ry="33" fill="#34383c" stroke="#16191b" stroke-width="2"/><path d="M0 -7L0 -35" stroke="#7f8487" stroke-width="3" transform="rotate(0)"/><path d="M0 -7L0 -35" stroke="#7f8487" stroke-width="3" transform="rotate(36)"/><path d="M0 -7L0 -35" stroke="#7f8487" stroke-width="3" transform="rotate(72)"/><path d="M0 -7L0 -35" stroke="#7f8487" stroke-width="3" transform="rotate(108)"/><path d="M0 -7L0 -35" stroke="#7f8487" stroke-width="3" transform="rotate(144)"/><path d="M0 -7L0 -35" stroke="#7f8487" stroke-width="3" transform="rotate(180)"/><path d="M0 -7L0 -35" stroke="#7f8487" stroke-width="3" transform="rotate(216)"/><path d="M0 -7L0 -35" stroke="#7f8487" stroke-width="3" transform="rotate(252)"/><path d="M0 -7L0 -35" stroke="#7f8487" stroke-width="3" transform="rotate(288)"/><path d="M0 -7L0 -35" stroke="#7f8487" stroke-width="3" transform="rotate(324)"/><circle r="9" fill="#1b1d1f" stroke="#b0b3b1" stroke-width="2"/><path d="M-47 -18Q-52 0 -47 18" stroke="#d9bb72" stroke-width="3" fill="none"/></g><g transform="translate(677 143)"><ellipse rx="64" ry="68" fill="url(#tire)" stroke="#141618" stroke-width="5"/><ellipse rx="54" ry="58" fill="none" stroke="#62656a" stroke-width="2"/><ellipse rx="47" ry="51" fill="#222629" stroke="#a0a3a2" stroke-width="2"/><ellipse rx="39" ry="43" fill="#34383c" stroke="#16191b" stroke-width="2"/><path d="M0 -7L0 -45" stroke="#7f8487" stroke-width="3" transform="rotate(0)"/><path d="M0 -7L0 -45" stroke="#7f8487" stroke-width="3" transform="rotate(36)"/><path d="M0 -7L0 -45" stroke="#7f8487" stroke-width="3" transform="rotate(72)"/><path d="M0 -7L0 -45" stroke="#7f8487" stroke-width="3" transform="rotate(108)"/><path d="M0 -7L0 -45" stroke="#7f8487" stroke-width="3" transform="rotate(144)"/><path d="M0 -7L0 -45" stroke="#7f8487" stroke-width="3" transform="rotate(180)"/><path d="M0 -7L0 -45" stroke="#7f8487" stroke-width="3" transform="rotate(216)"/><path d="M0 -7L0 -45" stroke="#7f8487" stroke-width="3" transform="rotate(252)"/><path d="M0 -7L0 -45" stroke="#7f8487" stroke-width="3" transform="rotate(288)"/><path d="M0 -7L0 -45" stroke="#7f8487" stroke-width="3" transform="rotate(324)"/><circle r="9" fill="#1b1d1f" stroke="#b0b3b1" stroke-width="2"/><path d="M-58 -18Q-63 0 -58 18" stroke="#d9bb72" stroke-width="3" fill="none"/></g>
+</g>
+<!-- KPI callouts -->
+<path d="M292 362H354L411 425" stroke="#dc393b" fill="none" stroke-width="1.5"/><circle cx="411" cy="425" r="4" fill="#dc393b" stroke="#fff" stroke-width="2"/><rect x="67" y="322" width="225" height="80" rx="5" class="panel"/><rect x="67" y="332" width="3" height="60" rx="1" fill="#d92731"/><text x="80" y="342" class="label" font-size="11">POLE → WIN RATE</text><text x="80" y="371" class="value">—</text><text x="80" y="390" class="small" font-size="11">% of eligible pole starts</text><path d="M292 535H342L386 511" stroke="#dc393b" fill="none" stroke-width="1.5"/><circle cx="386" cy="511" r="4" fill="#dc393b" stroke="#fff" stroke-width="2"/><rect x="67" y="493" width="225" height="84" rx="5" class="panel"/><rect x="67" y="503" width="3" height="64" rx="1" fill="#d92731"/><text x="80" y="513" class="label" font-size="11">RACES</text><text x="80" y="542" class="value">—</text><text x="80" y="561" class="small" font-size="11">Eligible Grand Prix count</text><path d="M1150 362H1091L1033 423" stroke="#dc393b" fill="none" stroke-width="1.5"/><circle cx="1033" cy="423" r="4" fill="#dc393b" stroke="#fff" stroke-width="2"/><rect x="1150" y="322" width="225" height="80" rx="5" class="panel"/><rect x="1150" y="332" width="3" height="60" rx="1" fill="#d92731"/><text x="1163" y="342" class="label" font-size="11">AVERAGE NET GAIN</text><text x="1163" y="371" class="value">—</text><text x="1163" y="390" class="small" font-size="11">Classified driver starts</text><path d="M1150 535H1090L1040 514" stroke="#dc393b" fill="none" stroke-width="1.5"/><circle cx="1040" cy="514" r="4" fill="#dc393b" stroke="#fff" stroke-width="2"/><rect x="1150" y="493" width="225" height="84" rx="5" class="panel"/><rect x="1150" y="503" width="3" height="64" rx="1" fill="#d92731"/><text x="1163" y="513" class="label" font-size="11">AVERAGE ABS. MOVEMENT</text><text x="1163" y="542" class="value">—</text><text x="1163" y="561" class="small" font-size="11">Grid vs. classified finish</text>
+<text x="720" y="599" class="label" text-anchor="middle">SELECT A TEAM TO CHANGE THE CAR AND ITS FILTER CONTEXT · PLANNED INTERACTION</text>
+<!-- lower panels -->
+<rect x="40" y="634" width="414" height="218" rx="5" class="panel"/><text x="58" y="666" class="heading">Pole conversion by season</text><text x="58" y="686" class="small" font-size="12">Season trend • denominator shown</text><rect x="58" y="706" width="378" height="116" rx="4" fill="#f5f6f5" stroke="#c8cccb" stroke-dasharray="5 5"/><text x="247" y="768" class="label" text-anchor="middle">AWAITING VALIDATED DATA</text><rect x="468" y="634" width="477" height="218" rx="5" class="panel"/><text x="486" y="666" class="heading">Where does the grid change most?</text><text x="486" y="686" class="small" font-size="12">Circuit ranking • avg. absolute movement</text><rect x="486" y="706" width="441" height="116" rx="4" fill="#f5f6f5" stroke="#c8cccb" stroke-dasharray="5 5"/><text x="706.5" y="768" class="label" text-anchor="middle">AWAITING VALIDATED DATA</text><rect x="959" y="634" width="441" height="218" rx="5" class="panel"/><text x="977" y="666" class="heading">Drivers: gain vs. loss</text><text x="977" y="686" class="small" font-size="12">Net places gained • classified finishes</text><rect x="977" y="706" width="405" height="116" rx="4" fill="#f5f6f5" stroke="#c8cccb" stroke-dasharray="5 5"/><text x="1179.5" y="768" class="label" text-anchor="middle">AWAITING VALIDATED DATA</text>
+<text x="40" y="880" class="label" font-size="10">DESIGN STUDY / 16:10 CANVAS</text>
+<text x="1400" y="880" class="small" text-anchor="end" font-size="11">No findings claimed · Grand Prix analysis only</text>
+</svg>

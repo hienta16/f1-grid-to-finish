@@ -1,0 +1,16 @@
+# Local data and generated extracts — verify redistribution rights before publishing
+data/raw/
+data/processed/
+*.zip
+# Secrets and editor artefacts
+.env
+.env.*
+!.env.example
+__pycache__/
+.ipynb_checkpoints/
+.vscode/
+.DS_Store
+Thumbs.db
+# Power BI temporary files, not .pbix deliverables
+*.pbit.tmp
+~$*
