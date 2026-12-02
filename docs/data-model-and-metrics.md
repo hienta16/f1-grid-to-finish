@@ -1,72 +1,179 @@
-# Data model & metric contract
+# Data model & KPI definitions
 
-## Source and scope
+## Scope
 
-- Dataset: [Formula 1 World Championship (1950–2024), Kaggle / rohanrao](https://www.kaggle.com/datasets/rohanrao/formula-1-world-championship-1950-2020). The current listing title indicates 2024; actual downloaded archive/version and contents remain unverified.
-- Start with complete Grand Prix seasons **2014–2023**, subject to coverage checks. Use `results.csv`; no sprint results. Expand scope only after MVP.
-- Record source URL, license/redistribution conditions, download date, archive version or checksum, file counts, min/max season and missing-data profile. Keep raw data untouched and local; do not commit raw CSV until redistribution rights are verified.
-- No claim of official affiliation or real-time telemetry.
+| Page | Scope | How it is set |
+| --- | --- | --- |
+| 1. Grid to Finish | 2025 season and 2026 rounds 1–22: 46 Grand Prix, 963 results | Locked page filter `Races[Season] >= 2025` |
+| 2–3. Constructors, Drivers | 1950 – 2026 R22: 1,171 races, 27,722 results | No page filter; season range and Race Type selectors |
 
-## Proposed schema
+- Data cutoff: 2026 R22, Qatar GP (29 Nov 2026).
+- No round or season is hard-coded, so new races are included when the data is refreshed.
+- The model covers Grand Prix results (plus the Indianapolis 500, 1950–1960). Sprint, qualifying and lap data are out of scope.
+- Source: [data/README.md](../data/README.md).
 
-| CSV / table | Grain / key | Purpose |
-|---|---|---|
-| results.csv | one driver result per Grand Prix; check resultId and (raceId, driverId) uniqueness | fact: grid, position (classified numeric), positionOrder, points, statusId, constructors |
-| races.csv | raceId | season, round, date, circuitId, race name |
-| drivers.csv | driverId | driver reference and display name |
-| constructors.csv | constructorId | team reference and display name |
-| circuits.csv | circuitId | circuit and location |
-| status.csv | statusId | raw result-status label |
+## Tables
 
-```mermaid
-erDiagram
-    RACE ||--o{ FACT_RESULT : raceId
-    DRIVER ||--o{ FACT_RESULT : driverId
-    CONSTRUCTOR ||--o{ FACT_RESULT : constructorId
-    STATUS ||--o{ FACT_RESULT : statusId
-    CIRCUIT ||--o{ RACE : circuitId
-    RACE {
-        int raceId PK
-        int year
-        int circuitId FK
-    }
-    FACT_RESULT {
-        int raceId FK
-        int driverId FK
-        int constructorId FK
-        int statusId FK
-        int grid
-        int classified_finish
-    }
+| Table | Role | Key | Rows | Main columns |
+| --- | --- | --- | --- | --- |
+| Results | Fact: one driver entry in one race | Result ID | 27,722 | Grid Position, Classified Position, Position Text, Finishing Order, Points, Laps Completed, Places Gained, Positions Moved, Started, Race Position Key, Season (hidden) |
+| Driver Champions | Fact: drivers' champion of a completed season | Season | 76 (1950–2025) | Season, Driver ID |
+| Constructor Champions | Fact: constructors' champion of a completed season | Season | 68 (1958–2025) | Season, Constructor ID |
+| Races | Dimension | Race ID | 1,171 | Season, Round, Race Name, Race Label (e.g. "2026 R22 Qatar Grand Prix"), Race Date, Race Type |
+| Seasons | Dimension (grouped from Races) | Season | 77 | Season, Grands Prix |
+| Drivers | Dimension | Driver ID | 867 | Driver Name, Driver Code, Driver Nationality |
+| Constructors | Dimension | Constructor ID | 213 | Constructor Name, Constructor Nationality, Constructor Brand (176 values) |
+| Finish Status | Dimension | Status ID | 139 | Status |
+| Car Images, Car Credits | Helper tables, no relationships; read with `LOOKUPVALUE` | — | one per image | Season, Constructor Name, Image URL (WebP data URI), car name, Photo Credit |
+| Driver / Constructor Ranking Metric | Field parameters | — | 5 each | Titles, Wins, Podiums, Pole Positions, Race Starts |
+
+On Page 1 the distinct members in scope are 46 races, 26 drivers, 12 constructors and 5 statuses.
+
+## Relationships
+
+All relationships are many-to-one, single direction and active.
+
+| From (many) | To (one) |
+| --- | --- |
+| Results[Race ID] | Races[Race ID] |
+| Results[Driver ID] | Drivers[Driver ID] |
+| Results[Constructor ID] | Constructors[Constructor ID] |
+| Results[Status ID] | Finish Status[Status ID] |
+| Races[Season] | Seasons[Season] |
+| Driver Champions[Season] | Seasons[Season] |
+| Driver Champions[Driver ID] | Drivers[Driver ID] |
+| Constructor Champions[Season] | Seasons[Season] |
+| Constructor Champions[Constructor ID] | Constructors[Constructor ID] |
+
+There is deliberately no `Results[Season] → Seasons` relationship. Each filter path stays unique: Seasons → Races → Results, and Seasons → champion tables.
+
+## Design choices
+
+| Choice | Reason |
+| --- | --- |
+| **One model for all pages** | One set of measures and one source of truth. Page 1 is limited with a locked page filter, and every validated Page 1 value is unchanged. |
+| **Team at the time of the race** | Results carry their own Constructor ID, so a driver who changed team is credited correctly in each race. |
+| **Dimensions contain only members with results** | An inner merge with Results keeps one row per key. The Page 1 team slicer also has a *Race Results is not blank* filter, so it lists only 2025–26 teams. |
+| **Titles from official final standings** | Summing race points picks the wrong champion in 1964 and 1988 (dropped-score rules). |
+| **Constructor Brand** | Engine-suffix names (`Lotus-Climax`, `Brabham-Repco`) are merged into their chassis brand. Other names keep their recorded value. Teams are not merged across renames (Tyrrell → … → Mercedes), which matches the official records. |
+| **Race Type** | The Indianapolis 500 (1950–1960) counted for the drivers' championship. It is included by default, and a selector can exclude it. |
+| **Distinct races and cars, never rows** | In 1950–1978, a driver can have two rows in one race (85 cases) and a car can be shared by 2–3 drivers (70 cases). |
+| **Car images embedded as data URIs** | WebP files under 23 KB stay within Power BI's 32,766-character text limit, so the report needs no internet connection. |
+
+## Preparation rules (Power Query)
+
+| Column / rule | Logic | Reason |
+| --- | --- | --- |
+| Replace `\N` with null before setting types | — | `\N` is the source's missing-value marker. |
+| Classified Position | `position`; blank when unclassified | `positionOrder` also numbers retirements. |
+| Places Gained | Grid Position − Classified Position. Blank if unclassified **or** grid = 0. | Positive = places gained. Only real grid slots and official finishes are compared. |
+| Positions Moved | Absolute value of Places Gained | Size of the change, regardless of direction |
+| Started | 0 if Position Text = `F`, or if 0 laps were completed and Position Text = `W` or `E`; otherwise 1 | Excludes non-qualifiers (1,368), withdrawals and non-starters (343), and pre-race exclusions (8) |
+| Race Position Key | `Race ID & "-" & Classified Position` | One key per car's finish, so a shared car counts once |
+| Race Type | "Indianapolis 500" if Race Name = "Indianapolis 500", else "Grand Prix" | 1,160 Grand Prix and 11 Indianapolis 500 races |
+| Constructor Brand | Left merge with `constructor_brands.csv`; recorded name if not mapped | New constructors need no maintenance |
+| Results[Season] | Expanded from Races; hidden | Used only by First / Last Season |
+| Seasons | Races grouped by Season; Grands Prix = row count | Shared season axis and slicer for the history pages |
+
+## Measures
+
+### Page 1
+
+| Measure | DAX | Notes |
+| --- | --- | --- |
+| Race Results | `COUNTROWS ( Results )` | Driver-race rows in the selection |
+| Grand Prix Count | `DISTINCTCOUNT ( Results[Race ID] )` | Races in the selection. Shown as "Entries" in a driver or team context. |
+| Pole Starts | `CALCULATE ( [Race Results], Results[Grid Position] = 1 )` | Denominator of the pole-to-win rate |
+| Wins From Pole | `CALCULATE ( [Race Results], Results[Grid Position] = 1, Results[Classified Position] = 1 )` | Numerator |
+| Pole-to-Win Rate | `DIVIDE ( COALESCE ( [Wins From Pole], 0 ), [Pole Starts] )` | 0% for a team with poles but no wins; blank without pole starts |
+| Pole Record | `COALESCE ( [Wins From Pole], 0 ) & " of " & COALESCE ( [Pole Starts], 0 ) & " poles"` | Context line, e.g. "15 of 22 poles" |
+| Eligible Starts | `COUNT ( Results[Places Gained] )` | Sample size behind the averages |
+| Average Places Gained | `AVERAGE ( Results[Places Gained] )` | Signed mean; blanks are ignored |
+| Average Positions Moved | `AVERAGE ( Results[Positions Moved] )` | Mean absolute movement |
+| Grand Prix Points | `SUM ( Results[Points] )` | Excludes sprint points |
+| Cumulative GP Points | `CALCULATE ( [Grand Prix Points], Races[Round] <= MAX ( Races[Round] ) )` | Points race by round |
+| Hero Title | `COALESCE ( SELECTEDVALUE ( Constructors[Constructor Name] ), "All teams" )` | Large team name |
+| Display Team | `VAR PickedTeam = SELECTEDVALUE ( Constructors[Constructor Name] ) VAR SeasonLeader = MAXX ( TOPN ( 1, ALL ( Constructors[Constructor Name] ), [Grand Prix Points] ), Constructors[Constructor Name] ) RETURN COALESCE ( PickedTeam, SeasonLeader )` | Selected team, otherwise the season leader |
+| Selected Car Image | `LOOKUPVALUE ( 'Car Images'[Image URL], 'Car Images'[Season], SELECTEDVALUE ( Races[Season] ), 'Car Images'[Constructor Name], [Display Team] )` | Data category: Image URL. Caption and credit measures use the same lookup. |
+| Data Cutoff | `VAR LastRaceDate = CALCULATE ( MAX ( Races[Race Date] ), REMOVEFILTERS ( Races ) ) RETURN "Data through " & LOOKUPVALUE ( Races[Race Label], Races[Race Date], LastRaceDate )` | Ignores all filters, so it updates itself after a refresh |
+| Driver Places Gained | `IF ( [Eligible Starts] >= 10, [Average Places Gained] )` | Driver chart only: drivers with fewer than 10 eligible starts are left out, so a single start cannot top the list |
+
+The pole-to-win rate is a simple ratio because every race from 2025 onwards has exactly one pole sitter and one winner (validated). With a team selected, both parts count only that team's rows. A retired pole sitter counts as a pole start without a win.
+
+### Pages 2–3 (display folder History)
+
+| Measure | DAX | Notes |
+| --- | --- | --- |
+| Race Starts | `CALCULATE ( [Grand Prix Count], Results[Started] = 1 )` | Distinct races started. A driver with two cars counts once. |
+| Wins | `CALCULATE ( [Grand Prix Count], Results[Classified Position] = 1 )` | The three shared wins (1951, 1956, 1957) are credited to each co-driver and once to the team. |
+| Podiums | `CALCULATE ( DISTINCTCOUNT ( Results[Race Position Key] ), Results[Classified Position] IN { 1, 2, 3 } )` | One per car. `IN` is used instead of `<= 3`, because DAX treats a blank as 0. |
+| Pole Positions | `CALCULATE ( [Grand Prix Count], Results[Grid Position] = 1 )` | Distinct races started from grid 1 |
+| Win Rate | `DIVIDE ( COALESCE ( [Wins], 0 ), [Race Starts] )` | Read with at least 50 starts (drivers) or 100 starts (constructors) |
+| Podium Rate | `DIVIDE ( COALESCE ( [Podiums], 0 ), [Race Starts] )` | Drivers only. It can exceed 100% for teams. |
+| Race Win Share | `IF ( [Race Starts] > 0, DIVIDE ( COALESCE ( [Wins], 0 ), COUNTROWS ( Races ) ) )` | Trend Y-axis. Races is not filtered by Drivers or Constructors, so the denominator is the season's race count. |
+| Points Share | `DIVIDE ( [Grand Prix Points], CALCULATE ( [Grand Prix Points], REMOVEFILTERS ( Drivers ), REMOVEFILTERS ( Constructors ) ) )` | Tooltip, within one season only |
+| Drivers' Titles | `COUNTROWS ( 'Driver Champions' )` | Completed seasons only. Not affected by Race Type. |
+| Constructors' Titles | `COUNTROWS ( 'Constructor Champions' )` | 1958–2025, grouped by brand |
+| Driver Wins Rank | `IF ( NOT ISBLANK ( [Wins] ), RANKX ( ALL ( Drivers[Driver Name] ), [Wins] ) )` | Filters the 1st / 2nd / 3rd podium cards |
+| Constructor Wins Rank | `IF ( NOT ISBLANK ( [Wins] ), RANKX ( ALL ( Constructors[Constructor Brand] ), [Wins] ) )` | Ranks brands, not recorded names |
+| First Season / Last Season | `MIN ( Results[Season] )` / `MAX ( Results[Season] )` | Career span in the head-to-head cards |
+| Constructor Podium Order / Driver Podium Order | `SWITCH ( [Constructor Wins Rank], 1, 2, 2, 1, 3, 3 )` | Sorts the podium chart 2nd – 1st – 3rd so the winner is in the centre |
+| Constructor Ranking Value / Driver Ranking Value | `SWITCH ( SELECTEDVALUE ( 'Constructor Ranking Metric'[Constructor Ranking Metric Order], 1 ), 0, [Constructors' Titles], 1, [Wins], 2, [Podiums], 3, [Pole Positions], 4, [Race Starts] )` | The value of the metric picked in the tiles. Used only by the ranking chart's Top 10 filter, because a Top N filter cannot sort by a field parameter. |
+| Trend Win Share | `VAR ThisSeason = MAX ( Seasons[Season] ) VAR FirstSeason = CALCULATE ( [First Season], REMOVEFILTERS ( Seasons ) ) VAR LastSeason = CALCULATE ( [Last Season], REMOVEFILTERS ( Seasons ) ) RETURN IF ( ThisSeason >= FirstSeason && ThisSeason <= LastSeason, DIVIDE ( COALESCE ( [Wins], 0 ), COUNTROWS ( Races ) ) )` | Trend chart: 0 in a season without a win inside a career, blank outside it |
+
+The season range uses `Seasons[Season]`. A filter on `Races[Season]` would not reach the two titles tables, so Hamilton would show 7 titles from 2014 onwards instead of 6.
+
+Field parameter (the constructor version uses `'Constructor Champions'[Constructors' Titles]`; the tile text is just "Titles" so it fits):
+
+```dax
+Driver Ranking Metric = {
+    ("Titles", NAMEOF('Driver Champions'[Drivers' Titles]), 0),
+    ("Wins", NAMEOF('Results'[Wins]), 1),
+    ("Podiums", NAMEOF('Results'[Podiums]), 2),
+    ("Poles", NAMEOF('Results'[Pole Positions]), 3),
+    ("Starts", NAMEOF('Results'[Race Starts]), 4)
+}
 ```
 
-For the beginner version, denormalize this to a tidy driver-race fact (one row per raceId + driverId) for CSV/Mode. For Power BI, use dimensions with one-to-many, single-direction relationships. Circuit may be denormalized into the race dimension. A constructor is the constructor at the time of each race, not a driver's current team.
+### Podium, KPIs and labels (Pages 2–3)
 
-## KPI contract
+`Podium` is a three-row helper table (`{ 1, 2, 3 }`, column Place) without relationships. Each podium card has a visual filter Place = 1, 2 or 3, and the measures read it.
 
-| Metric | Numerator / definition | Denominator / eligibility |
-|---|---|---|
-| Pole-to-win rate | Count eligible Grand Prix where the grid=1 starter also has classified finish=1 | GP with exactly one grid=1 starter and exactly one recorded classified winner, validated across the **full** field; count only poles belonging to selected constructor/driver if those filters apply. Retired polesitters still count. |
-| Grand Prix count | Distinct raceId in selected fact rows | Display selected result scope (not pole denominator) |
-| Places gained | grid − numeric classified finish position | Driver-race with grid > 0 and valid numeric position, excluding missing classification, pit-lane grid 0, disqualified rows without classification. Do not substitute positionOrder for classified finish. |
-| Average net gain | Sum signed places gained | Number of eligible driver-race results |
-| Circuit movement | Sum of ABS(places gained) | Number of eligible driver-race results; compare circuits using average absolute movement, never raw sums |
-| Eligible sample | Count eligible driver-race records and distinct races | Display alongside circuit and driver comparisons |
+| Measure | DAX | Notes |
+| --- | --- | --- |
+| Constructor Podium Name | `VAR Place = SELECTEDVALUE ( Podium[Place], 1 ) VAR TopTeams = TOPN ( Place, VALUES ( Constructors[Constructor Brand] ), [Wins] ) RETURN MAXX ( TOPN ( 1, TopTeams, [Wins], ASC ), Constructors[Constructor Brand] )` | "The lowest of the top N": place 2 is the weakest of the top 2. Driver Podium Name is the same on Drivers[Driver Name]. |
+| Constructor Podium Wins / Color / Credit | `CALCULATE ( [Wins], Constructors[Constructor Brand] = Team )` with `Team = [Constructor Podium Name]` | Same pattern for Team Color and the photo credit; driver versions use Drivers[Driver Name] and Driver Team Color. Only the driver credit is shown on the final pages; car credits (`Constructor Podium Credit`, `Selected Car Credit`) stay in the model and are listed in assets/credits.md. |
+| Constructor Podium Image 1–3 | `COALESCE ( LOOKUPVALUE ( 'Car Images'[Image URL], …, Team, 'Car Images'[Season], 2026 ), …2025…, <transparent pixel> )` | Image visuals cannot take a visual filter, so each place has its own image measure. The transparent pixel avoids a broken-image icon for teams without a photo. Driver Podium Image 1–3 read Driver Images. |
+| Constructors Raced / Winning Constructors / Champion Constructors | `COUNTROWS ( FILTER ( VALUES ( Constructors[Constructor Brand] ), [Race Starts] > 0 ) )` (and `[Wins] > 0`, `[Constructors' Titles] > 0`) | Driver versions: Drivers Raced, Race Winners, Champion Drivers |
+| Places Gained Since 2000 | `CALCULATE ( [Average Places Gained], KEEPFILTERS ( Races[Season] >= 2000 ) )` | Head-to-head on Page 3. Before 2000, 3–13% of results per decade have grid 0. |
+| Career Span | `[First Season] & "–" & [Last Season]` | Head-to-head "Seasons" tile |
+| Data Cutoff | `… & IF ( ISBLANK ( HasChampion ), " · " & LastSeason & " season in progress" )` | `HasChampion` counts Driver Champions rows for the last season, so the label updates itself once a 2026 champion is added. Kept in the model; not placed on the final pages (the cutoff is documented in the README). |
 
-Important: the pole conversion KPI must not be calculated by first filtering away another team's winner. Determine race validity and the pole/winner match using the full field, then apply season/circuit/polesitter attribution. Never aggregate per-race rates with an unweighted mean when denominators differ. Label missing/zero denominator as undefined. These are planned definitions; inspect actual fields and status labels before implementing.
+Helper tables without relationships: Car Images and Car Credits (cars, Pages 1–2), Driver Images and Driver Credits (portraits, `assets/drivers/`), Podium.
 
-## Data quality gate (before plotting)
+### Colour measures (display folder Design)
 
-- Verify row count, unique keys, CSV headers/types, missing-value sentinel (often `\\N`) and empty dates in each source.
-- Normalize null markers before numeric casting; distinguish `position` from `positionOrder`.
-- Check referential integrity and that joins do not multiply or silently remove fact rows. Report orphan keys and investigate.
-- Check year scope and that `raceId` joins are correct; do not use race name alone.
-- Confirm all eligible races have at most one polesitter and one winner; quarantine exceptions rather than quietly using arbitrary rows.
-- Check grid=0, missing classified positions, status distributions and impossible negative positions. Reconcile eligible/ineligible counts.
-- Hand-check one race and two contrasting examples (pole win, pole loss). Include a polesitter retirement edge case and a grid=0 row where available. Save expected vs observed calculations.
-- Baseline full dataset, single season and constructor slice; compare CSV calculations, Mode, DAX and SQL Server outputs using identical filters.
-- Log all checks, row counts, unmatched keys and exceptions in a dated validation report.
+Team colours are stored once, in a measure, and used for conditional formatting (*fx → Format style: Field value*) of bars, card accent bars, the team tab and the callout dots.
 
-## Interpretation limits
+| Measure | DAX | Notes |
+| --- | --- | --- |
+| Team Color | `VAR Team = SELECTEDVALUE ( Constructors[Constructor Brand], "All teams" ) RETURN SWITCH ( Team, "Ferrari", "#E80020", "McLaren", "#FF8000", "Mercedes", "#00D2BE", "Red Bull", "#1635C9", "RB F1 Team", "#6692FF", "Williams", "#00A3FF", "Team Lotus", "#D4AF37", "All teams", "#E6E8EB", "#9AA0A8" )` | Light grey when no single team is selected; grey for teams without a colour |
+| Team Text Color | `IF ( [Team Color] IN { "#00D2BE", "#FF8000", "#00A3FF", "#6692FF", "#9AA0A8", "#E6E8EB", "#D4AF37" }, "#101116", "#FFFFFF" )` | Readable text on the team tab: dark on light colours, white on dark ones |
+| Driver Team Color | `VAR MainTeam = MAXX ( TOPN ( 1, VALUES ( Constructors[Constructor Brand] ), [Race Results] ), Constructors[Constructor Brand] ) RETURN CALCULATE ( [Team Color], Constructors[Constructor Brand] = MainTeam )` | Colour of the team the driver raced for most often in the selection, e.g. Hamilton: Ferrari in 2026, Mercedes over his career |
 
-Starting grid changes are descriptive. Penalties, dropouts, safety cars, weather, driver skill, and regulations can affect results; this project alone will not establish causal relationships. Net change from grid to classified finish is not count of overtaking maneuvers. Excluding unclassified finishes may bias movement comparisons; report the excluded share. Tiny circuit or driver samples can distort rankings.
+Line charts cannot take field-value colours, so their series colours are set by team name in the format pane with the same hex codes.
+
+### Page 1 measures not used on the history pages
+
+| Measure | Full-history value | Why not |
+| --- | --- | --- |
+| Race Results | 27,722 | Counts entries, including 1,368 non-qualifiers and 176 shared-drive rows |
+| Pole Starts / Pole-to-Win Rate | 1,182 / 43.3% | Nine races in 1951–1964 have more than one grid-1 row |
+| Average Places Gained / Positions Moved | +2.92 / 4.30 | Grid 0 also means unknown grid (1,638 rows), and fields had up to 33 cars |
+| Grand Prix Points | 57,833.05 | Scoring rules changed many times, so totals are not comparable across seasons |
+
+## Expected values
+
+- **Page 1, both seasons:** Pole-to-Win Rate 67.4% (31/46), Grand Prix Count 46, Eligible Starts 821, Average Places Gained 1.03, Average Positions Moved 2.94, Grand Prix Points 4,646.
+- **Page 1, 2026 only (default view):** 22 Grand Prix, 68.2% (15 of 22 poles), +1.19, 3.02, 2,222 points.
+- **History pages:** expected values are in [validation.md](validation.md#historical-model).

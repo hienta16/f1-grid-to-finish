@@ -1,61 +1,103 @@
-# Dashboard design — Race Garage
+# Dashboard design — dark pit wall
 
-> Proposed design, not a working report. The illustration is original, with a generic open-wheel race car rather than a faithful reproduction of any real team or season. No historical numbers are displayed before validation.
+The report has three pages at 1280 × 720, built with native Power BI visuals and one custom theme. Every page shares the same header: page title and page navigator. The data cutoff (2026 round 22, season incomplete) is documented in the [README](../README.md) rather than on the canvas; the model keeps a `Data Cutoff` measure for anyone who wants to show it.
 
-![Race Garage layout concept](../assets/dashboard-concept.svg)
+| Page | Question | Scope |
+| --- | --- | --- |
+| 1. Grid to Finish | How often does pole become a win, and where does the order change most? | 2025–2026 (locked page filter) |
+| 2. Constructors | Which teams have won the most, and when were they dominant? | 1950–2026, grouped by Constructor Brand |
+| 3. Drivers | Who are the most successful drivers? | 1950–2026 |
 
-## Purpose & audience
+Screenshots: [README](../README.md#screenshots).
 
-An English-language portfolio dashboard for a data analyst portfolio. The audience should understand within 30 seconds whether starting position translates into results, and where grid-to-finish positions tend to change.
+## Design system
 
-## Screen 01 — Overview (MVP)
+### Colour
 
-| Region | Visual | Interaction |
-|---|---|---|
-| Header | Grid to Finish, subtitle, Overview / Race Explorer navigation | Navigation to detail page when available |
-| Filters | Season range, constructor (single select or All), circuit | All data-backed visuals follow the selected scope |
-| Hero | Large side-view car, 4 KPI callouts | Generic car for All; constructor-themed art + accessible text label when a team is selected |
-| KPI 1 | Pole-to-win rate | Selected team's eligible pole starts as denominator; fallback blank if none |
-| KPI 2 | Grand Prix count | Distinct races represented in selected results |
-| KPI 3 | Average places gained | Signed mean, classified eligible driver-race rows |
-| KPI 4 | Average absolute places gained/lost | Mean absolute net movement, same eligible rows |
-| Lower left | Pole conversion by season (line) | Domain 0–100%, show eligible pole-start count in tooltip |
-| Lower middle | Circuit movement (horizontal bars) | Rank by mean absolute movement; show race and eligible driver-start counts; mark small samples |
-| Lower right | Driver net places gained (diverging bars) | Gains right, losses left; show sample count |
+A dark canvas lets the team colours carry the page. The selected team's colour drives the accents; red is never a general highlight colour.
 
-Use `results.csv` race results only; exclude sprint-result rows. Show blank/“No eligible results” instead of 0 for an undefined rate. Include all constructors represented in the data through a complete selector or a dropdown; the tabs in the concept are illustrative.
+| Team | Hex |
+| --- | --- |
+| Ferrari | `#E80020` |
+| McLaren | `#FF8000` |
+| Mercedes | `#00D2BE` |
+| Red Bull | `#1635C9` |
+| Racing Bulls (`RB F1 Team` in the data) | `#6692FF` |
+| Williams | `#00A3FF` |
+| Team Lotus (historic, JPS gold) | `#D4AF37` |
+| Other teams | `#9AA0A8` |
 
-## Screen 02 — Race Explorer (after MVP)
+| Token | Hex | Use |
+| --- | --- | --- |
+| Header | `#08090C` | Header band |
+| Canvas | `#101116` | Page background |
+| Card | `#1B1C24` | Cards, tiles, dropdowns |
+| Text | `#FFFFFF` | Values, titles, labels on bars, strong neutral bars |
+| Text 2 | `#A3A9B4` | Supporting labels, axes, captions, credits |
+| Line / grid | `#2D2F3A` / `#2A2C36` | Card borders, gridlines |
+| Neutral accent | `#E6E8EB` | "All teams" accent and tab |
 
-- Race / driver drill-down with grid, classified finish, net places gained, status, constructor and season.
-- Grid versus finish scatter with y=x reference, clearly labelled eligibility.
-- Optional driver or constructor comparison and season/team context.
-- Explain that this is **net position change**, not live overtakes, causal effect, or car engineering performance.
+Colours are mapped to teams by name, never by palette order, and names are always shown as text. Hex codes live in one measure, `Team Color` ([data model](data-model-and-metrics.md#colour-measures-display-folder-design)), applied with conditional formatting (*fx → Field value*). Selected tiles and the current page tab are white with dark text.
 
-## Art direction
+### Typography
 
-- Canvas: 1440 × 900 design concept, with a 16:10 medium-density layout; use an appropriately sized custom canvas in Power BI.
-- Base: warm light gray `#F0F1EF`, white `#FFFFFF`, graphite `#16191D`, muted lines `#D4D8DB`.
-- Accent: race red `#DC272C`. Constructor accents conceptually change (red, papaya, teal, navy); show text labels, not color alone.
-- Car is the focal point, illustrated separately from the validated metrics. Keep leader lines away from labels and provide alt text.
-- Current concept is a flat vector placeholder; later replace with a high-quality transparent side/three-quarter-view render. Use original illustrations or properly licensed images; record source, creator, and permission in `assets/credits.md`. Do not imply official F1 affiliation.
-- Avoid copying the reference report's interface, airline data, or branding. Borrow only its idea of an object surrounded by relevant callouts.
+Montserrat, in five weights. Power BI does not embed fonts: Montserrat shows where it is installed (free, SIL OFL 1.1) and falls back to Segoe UI elsewhere, including the Power BI Service for viewers without it.
 
-## Platform implementation options
+| Role | Weight | Size |
+| --- | --- | --- |
+| Page titles (upper case) | Montserrat ExtraBold | 15 pt |
+| Team and driver names | Montserrat Bold | 12–22 pt |
+| KPI values | Montserrat Bold | 15–24 pt |
+| Chart titles | Montserrat SemiBold | 11 pt |
+| Navigation, filters, data labels | Montserrat Medium | 8.5–9.5 pt |
+| Axis labels, supporting text, portrait credits | Montserrat Regular | 6–8.5 pt |
 
-1. **Mode first — proposed MVP:** prepare one tidy fact CSV; if the workspace exposes Local file upload, load it and build the core KPI/trend/ranking views. Check whether the workspace can support the custom image layout and sharing before promising a live URL. A clean native layout is acceptable for v1.
-2. **Power BI Desktop:** import CSVs, create the relationships and DAX measures, then build the Race Garage canvas. For dynamic cars, create a unique constructor-to-image table with a public image URL (or use a supported secured OneLake source where appropriate). Use a supported image visual with a single-team filter, plus an All-teams default/fallback. Test it in both Desktop and the intended sharing environment; image links requiring login may not work. Static car art is the fallback for the first PBIX.
-3. **SQL Server → Power BI:** once the first report works, load staged CSVs, create a reporting view with the same logic, connect Power BI, and reconcile against the CSV version. No Spark/Airflow/dbt needed for MVP.
+### Layout and components
 
-Resources:
-- [Power BI dynamic images](https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-images-tables)
-- [Mode local file uploads](https://mode.com/help/articles/local-file-uploads/)
-- [Mode datasets](https://mode.com/help/articles/datasets/)
+- **Grid:** 16 px outer margins and 8–12 px gutters. Header band (48 px), filters, a big-number KPI row and two rows of content.
+- **Cards:** `#1B1C24`, 1 px border, 4 px radius, no shadow. KPI cards have a 3 px accent bar in the team colour.
+- **Charts:** labels on the bars instead of a value axis, axes start at zero, sample sizes in tooltips.
+- **Minimal text:** titles, labels, selectors and values. Portrait credits appear on Page 3; car photo credits, the data cutoff and all explanations live in this repository ([credits](../assets/credits.md), [ATTRIBUTION.md](../dashboards/power-bi/ATTRIBUTION.md)).
 
-## Acceptance checklist
+## Page 1 — Grid to Finish (2025–2026)
 
-- A single constructor selection updates the data and car (or clearly states the static fallback); All restores the overview.
-- Every chart has units and filter context; no invented KPI values.
-- Show eligibility and denominator; rate calculations and chart totals reconcile to a hand-check and independent SQL.
-- Screenshot has no editor chrome, clipped text, misleading annotations, or empty unrelated cards.
-- Public demo link is added only after verifying anonymous access; otherwise provide screenshots, PBIX, and a runbook.
+| Zone | Content |
+| --- | --- |
+| Filters | **Season** tiles (2025 or 2026, single select) and **Team** tiles (that season's Top 5 by Grand Prix points; none selected = All teams, the whole grid). Opens on 2026 · Mercedes. A 4 px stripe under the header takes the team colour. |
+| Hero | A large transparent photo of the selected team's car over a soft team-colour light, with the team-name tab (team colour, readable text colour). With All teams it shows the season leader's car. |
+| Points race | **Cumulative GP points by round**: area chart per Top 5 team, team colours, names at the line ends. |
+| KPI row | Grands Prix · Grand Prix points · Pole-to-win rate ("x of y poles") · Average places gained · Average positions moved. |
+| Four charts | **Pole-to-win rate** (team colours) · **Wins & podiums** · **Positions gained by driver** (Top 10, at least 10 eligible starts, colour of each driver's team) · **Most unpredictable races** (Top 10 by average positions moved) |
+
+The team tiles change only the hero, stripe and KPI row; all five charts ignore them so the selected team is always compared with the others. Clicking a chart cross-filters the other charts only.
+
+## Pages 2 and 3 — Constructors and Drivers (1950–2026)
+
+| Zone | Visual |
+| --- | --- |
+| Filters | **Season range** (first and last season, on `Seasons[Season]` so titles follow it) · **Race Type** tiles (Grand Prix, Indianapolis 500) · **Constructor** dropdown · **Driver** dropdown (Page 3). None selected = all. |
+| KPI row | Grand Prix starts · Wins · Podiums · Pole positions for the current filters, accent in the selected team's colour. |
+| Podium | Three cards (2nd, 1st raised, 3rd) for the Top 3 by wins: name, team-colour bar, photo (Page 2: the team's 2026 car, or 2025; Page 3: portrait with its credit), wins and place. |
+| Head-to-head | Two single-select dropdowns, each above its own tiles with a team-colour bar: Titles, Wins, Podiums, Pole positions, GP starts, Win rate, Seasons (first–last), plus Places gained (2000+) on Page 3. Default Ferrari vs McLaren, Hamilton vs M. Schumacher. |
+| Ranking | Metric tiles (Titles, Wins, Podiums, Poles, Starts) switch a Top 10 bar chart through a field parameter; bars in team colours. |
+| Trend | **Share of races won by season**: stacked columns for the Top 6 brands / Top 5 drivers by wins, in team colours. Each era shows as a block of one colour. |
+
+Interactions:
+
+- Season range and Race Type filter every visual.
+- The Constructor and Driver filters change the KPIs, podium, ranking and trend, but not the head-to-head, whose sides have their own dropdowns.
+- The metric tiles change only the ranking. Clicking a ranking bar filters only the trend. Podium, KPI, trend and head-to-head visuals filter nothing.
+
+## Design decisions
+
+| Decision | Reason |
+| --- | --- |
+| Dark canvas | Team colours and car photos read stronger, and the page feels like an F1 timing screen. |
+| Team colours in one measure | One place to change a colour; bars, accent bars, tabs and dots follow it. |
+| White, not a team colour, for selected tiles | Red would read as Ferrari. |
+| Team name on a coloured tab | Light team colours are unreadable as text; the tab switches between dark and white text. |
+| Rank by titles, wins, podiums, poles and starts, not points | Scoring rules changed many times, so points are not comparable across eras. |
+| Share of races won, as stacked columns | It puts 7-race and 24-race seasons on one scale, and the columns show who won each season without lines crossing. |
+| Podium from a 3-row Podium table | One set of measures serves all three cards; each card filters one place. |
+| Places gained since 2000 only | Grid data before 2000 has 3–13% unknown grids per decade. |
+| Photos embedded in the model | The report works offline. Images are compressed WebP files that fit Power BI's text-length limit. |

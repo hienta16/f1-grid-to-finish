@@ -1,5 +1,7 @@
 # Local data and generated extracts — verify redistribution rights before publishing
 data/raw/
+data/jolpica/
+data/current/
 data/processed/
 *.zip
 # Secrets and editor artefacts
