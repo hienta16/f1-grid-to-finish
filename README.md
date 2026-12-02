@@ -1,6 +1,6 @@
 # F1 | From Grid to Finish
 
-**Does pole position tell the whole story, and who has dominated Formula 1 since 1950?** This is a beginner data analyst portfolio project: a three-page Power BI report built on Formula 1 race results from 1950 to the 2026 Qatar GP. It covers how often pole converts into a win in the current era, which Grand Prix reshuffled the order most, and how constructors and drivers compare across 76 years of changing rules, without comparing points across eras.
+**Does pole position tell the whole story, and who has dominated Formula 1 since 1950?** This is a data analyst portfolio project: a three-page Power BI report built on Formula 1 race results from 1950 to the 2026 Qatar GP. It covers how often pole converts into a win in the current era, which Grand Prix reshuffled the order most, and how constructors and drivers compare across 76 years of changing rules, without comparing points across eras.
 
 **Status:** three-page report. Report file: [`dashboards/power-bi/f1-grid-to-finish.pbix`](dashboards/power-bi/f1-grid-to-finish.pbix).
 
