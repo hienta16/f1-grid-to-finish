@@ -23,7 +23,7 @@ Because part of the data comes from Jolpica-F1, this project and any data it sha
 - **Data cutoff:** 2026 round 22, Qatar Grand Prix (29 Nov 2026). Jolpica API data retrieved 2026-12-01 22:07 UTC.
 - **History pages (Constructors, Drivers):** 1950 to 2026 round 22. That is 1,171 races (1,160 Grand Prix and 11 Indianapolis 500), 27,722 driver results, 867 drivers and 213 constructor names.
 - **Page 1 (Grid to Finish):** the complete 2025 season (24 races) and 2026 rounds 1–22. That is 46 races, 963 driver results, 26 drivers and 12 teams.
-- **Titles:** completed seasons only, drivers 1950–2025 and constructors 1958–2025. Round 23 (Abu Dhabi, 6 Dec 2026) had not taken place at the cutoff, so 2026 has no champion yet.
+- **Titles:** completed seasons only, drivers 1950–2025 and constructors 1958–2025. 2026 counts in wins, podiums, poles and starts, but not in titles.
 
 ## Reference files
 

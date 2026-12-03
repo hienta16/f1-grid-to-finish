@@ -4,7 +4,7 @@ Keep this file (and [LICENSE.md](../../LICENSE.md)) with the PBIX whenever it is
 
 **Report:** © 2026 Hien Minh Ta, F1 Grid to Finish — [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Non-commercial.
 
-**Data cutoff:** 2026 round 22, Qatar Grand Prix (29 Nov 2026). The 2026 season is incomplete and has no champion in the data.
+**Data cutoff:** 2026 round 22, Qatar Grand Prix (29 Nov 2026). 2026 figures are season-to-date; championship metrics cover completed seasons through 2025.
 
 ## Data
 

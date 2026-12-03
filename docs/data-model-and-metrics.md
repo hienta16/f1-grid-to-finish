@@ -12,6 +12,26 @@
 - The model covers Grand Prix results (plus the Indianapolis 500, 1950–1960). Sprint, qualifying and lap data are out of scope.
 - Source: [data/README.md](../data/README.md).
 
+## KPI definitions
+
+| KPI | Page | Definition |
+| --- | --- | --- |
+| Grand Prix Count | 1 | Distinct races in the selection |
+| Grand Prix Points | 1 | Points scored in Grand Prix races (sprints excluded) |
+| Pole-to-Win Rate | 1 | Wins from pole ÷ starts from pole, shown with "x of y poles" |
+| Average Places Gained | 1 | Mean of grid minus classified finish (positive = places gained) |
+| Average Positions Moved | 1 | Mean absolute change between grid and finish |
+| Titles | 2–3 | Championships from the official final standings, completed seasons only (through 2025) |
+| Wins | 2–3 | Distinct races with classified position 1 |
+| Podiums | 2–3 | Distinct cars classified 1st–3rd |
+| Pole Positions | 2–3 | Distinct races started from grid 1 |
+| Race Starts | 2–3 | Distinct races actually started (excludes non-qualifiers, withdrawals and pre-race exclusions); shown as "Grand Prix starts" / "GP starts" |
+| Win Rate | 2–3 | Wins ÷ starts; only meaningful with a minimum number of starts |
+| Race Win Share | 2–3 | Wins ÷ races in the season; the "Share of races won by season" chart |
+| Places Gained Since 2000 | 3 | Average Places Gained using seasons from 2000 on, where grid data is complete |
+
+Position change is measured only for classified finishers who did not start from the pit lane. The DAX for every measure is under [Measures](#measures).
+
 ## Tables
 
 | Table | Role | Key | Rows | Main columns |
@@ -142,7 +162,7 @@ Driver Ranking Metric = {
 | Measure | DAX | Notes |
 | --- | --- | --- |
 | Constructor Podium Name | `VAR Place = SELECTEDVALUE ( Podium[Place], 1 ) VAR TopTeams = TOPN ( Place, VALUES ( Constructors[Constructor Brand] ), [Wins] ) RETURN MAXX ( TOPN ( 1, TopTeams, [Wins], ASC ), Constructors[Constructor Brand] )` | "The lowest of the top N": place 2 is the weakest of the top 2. Driver Podium Name is the same on Drivers[Driver Name]. |
-| Constructor Podium Wins / Color / Credit | `CALCULATE ( [Wins], Constructors[Constructor Brand] = Team )` with `Team = [Constructor Podium Name]` | Same pattern for Team Color and the photo credit; driver versions use Drivers[Driver Name] and Driver Team Color. Only the driver credit is shown on the final pages; car credits (`Constructor Podium Credit`, `Selected Car Credit`) stay in the model and are listed in assets/credits.md. |
+| Constructor Podium Wins / Color / Credit | `CALCULATE ( [Wins], Constructors[Constructor Brand] = Team )` with `Team = [Constructor Podium Name]` | Same pattern for Team Color and the photo credit; driver versions use Drivers[Driver Name] and Driver Team Color. No credit is shown on the final pages; the credit measures (`Constructor Podium Credit`, `Selected Car Credit`, driver credits) stay in the model, and the credits are listed in assets/credits.md. |
 | Constructor Podium Image 1–3 | `COALESCE ( LOOKUPVALUE ( 'Car Images'[Image URL], …, Team, 'Car Images'[Season], 2026 ), …2025…, <transparent pixel> )` | Image visuals cannot take a visual filter, so each place has its own image measure. The transparent pixel avoids a broken-image icon for teams without a photo. Driver Podium Image 1–3 read Driver Images. |
 | Constructors Raced / Winning Constructors / Champion Constructors | `COUNTROWS ( FILTER ( VALUES ( Constructors[Constructor Brand] ), [Race Starts] > 0 ) )` (and `[Wins] > 0`, `[Constructors' Titles] > 0`) | Driver versions: Drivers Raced, Race Winners, Champion Drivers |
 | Places Gained Since 2000 | `CALCULATE ( [Average Places Gained], KEEPFILTERS ( Races[Season] >= 2000 ) )` | Head-to-head on Page 3. Before 2000, 3–13% of results per decade have grid 0. |
@@ -172,8 +192,28 @@ Line charts cannot take field-value colours, so their series colours are set by 
 | Average Places Gained / Positions Moved | +2.92 / 4.30 | Grid 0 also means unknown grid (1,638 rows), and fields had up to 33 cars |
 | Grand Prix Points | 57,833.05 | Scoring rules changed many times, so totals are not comparable across seasons |
 
+## Limitations
+
+- **Small sample on Page 1.** Two seasons is a small sample: a few races can change a team's rate noticeably.
+- **Net change, not overtakes.** Position change compares grid with finish. Penalties, strategy, safety cars and retirements all play a part.
+- **Unclassified results.** 142 of 963 Page 1 results (15%) are unclassified and excluded from the position-change averages.
+- **Position change stays on Page 1** (plus places gained since 2000 on Page 3). Before 2000, 3–13% of results per decade have grid 0 (unknown grid or pit-lane start), against 0.2–1.8% since, and fields had up to 33 cars.
+- **Points are Grand Prix only.** Sprint points are excluded, so totals differ from the official standings.
+- **Points are never compared across eras.** Scoring rules changed many times (dropped scores until 1990, shared-car splits, fastest-lap points, half and double points). The history pages rank by titles, wins, podiums, poles and starts instead.
+- **Titles count completed seasons only:** drivers 1950–2025 and constructors 1958–2025 (there was no constructors' championship before 1958). 2026 races count in wins, podiums, poles and starts.
+- **2026 is season-to-date.** Data ends at round 22 (Qatar GP). Page 1's 2026 figures and the 2026 column of the history trends cover rounds 1–22 only.
+- **Indianapolis 500 (1950–1960) is included** because it counted for the drivers' championship. The Race Type selector can exclude it. It never counted for constructors.
+- **Shared drives (1950–1978).** Wins, poles and starts count races, and podiums count cars. The three shared wins are credited to each co-driver.
+- **Poles use grid 1 from the source.** This gives 10 extra driver pole credits in 1951–1964 (co-drivers and one source error); Moss shows 17 poles instead of the published 16.
+- **Starts can differ by 1–2 from published totals.** Formation-lap failures are recorded as retirements, so they count as starts.
+- **Constructors appear as recorded.** Engine-suffix names are merged into their brand (Lotus-Climax → Team Lotus). Renamed teams stay separate, as in official records (Stewart → Jaguar → Red Bull). Some names cover unrelated eras, such as Mercedes in 1954–55 and from 2010.
+- **Rates need context.** Win Rate needs a minimum number of starts. Podium Rate is for drivers only, because a team can fill the podium with several cars.
+- **Two sources.** 2026 rounds 16–22 come from Jolpica-F1. The overlapping races matched exactly.
+- **Photos are representative.** The constructor podium shows the team's 2026 (or 2025) car, not the car that won the historical races, and portraits exist only for leading drivers; other podium places show no photo.
+- **No photo credits on the pages.** Credits are in [assets/credits.md](../assets/credits.md) and [ATTRIBUTION.md](../dashboards/power-bi/ATTRIBUTION.md).
+
 ## Expected values
 
 - **Page 1, both seasons:** Pole-to-Win Rate 67.4% (31/46), Grand Prix Count 46, Eligible Starts 821, Average Places Gained 1.03, Average Positions Moved 2.94, Grand Prix Points 4,646.
-- **Page 1, 2026 only (default view):** 22 Grand Prix, 68.2% (15 of 22 poles), +1.19, 3.02, 2,222 points.
+- **Page 1, 2026 only, all teams:** 22 Grand Prix, 68.2% (15 of 22 poles), +1.19, 3.02, 2,222 points.
 - **History pages:** expected values are in [validation.md](validation.md#historical-model).

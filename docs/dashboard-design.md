@@ -63,7 +63,7 @@ Montserrat, in five weights. Power BI does not embed fonts: Montserrat shows whe
 
 | Zone | Content |
 | --- | --- |
-| Filters | **Season** tiles (2025 or 2026, single select) and **Team** tiles (that season's Top 5 by Grand Prix points; none selected = All teams, the whole grid). Opens on 2026 · Mercedes. A 4 px stripe under the header takes the team colour. |
+| Filters | **Season** tiles (2025 or 2026, single select) and **Team** tiles (that season's Top 5 by Grand Prix points; none selected = All teams, the whole grid). Opens on 2026 · Ferrari. A 4 px stripe under the header takes the team colour. |
 | Hero | A large transparent photo of the selected team's car over a soft team-colour light, with the team-name tab (team colour, readable text colour). With All teams it shows the season leader's car. |
 | Points race | **Cumulative GP points by round**: area chart per Top 5 team, team colours, names at the line ends. |
 | KPI row | Grands Prix · Grand Prix points · Pole-to-win rate ("x of y poles") · Average places gained · Average positions moved. |

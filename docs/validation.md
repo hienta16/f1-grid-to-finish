@@ -124,7 +124,7 @@ Expected values from an independent script (`csv` module only, no Power BI); the
 | Drivers page, Constructor = Ferrari / McLaren | M. Schumacher 72 (then Lauda 15, Vettel 14) / Senna 35 · Prost 30 · Hamilton 21 | Pass |
 | Places gained since 2000 | All drivers +1.53 (8,699 eligible starts); Hamilton +0.80, M. Schumacher +1.31, Verstappen +1.32 | Pass |
 | Grid 0 share by decade | 1950s–1990s: 3.4%, 9.4%, 9.2%, 12.7%, 8.4%; 2000s–2020s: 0.2%, 0.7%, 1.8% | Basis for the 2000 cut-off |
-| 2026 status | 22 races, last R22 Qatar GP, no 2026 champion → "2026 season in progress" in the header | Pass |
+| 2026 status | 22 races, last R22 Qatar GP, no 2026 champion row → `Data Cutoff` returns "2026 season in progress" (measure kept in the model, not on the pages) | Pass |
 | Shared drives | 85 (race, driver) pairs with two rows (1950–1978); 3,534 podium rows = 3,512 podium cars | Pass |
 
 ### Published report (Power BI publish to web, checked 2026-12-03)
