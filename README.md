@@ -2,7 +2,12 @@
 
 **Does pole position tell the whole story, and who has dominated Formula 1 since 1950?** This is a beginner data analyst portfolio project: a three-page Power BI report built on Formula 1 race results from 1950 to the 2026 Qatar GP. It covers how often pole converts into a win in the current era, which Grand Prix reshuffled the order most, and how constructors and drivers compare across 76 years of changing rules, without comparing points across eras.
 
-**Status:** three-page report. Report file: [`dashboards/power-bi/f1-grid-to-finish.pbix`](dashboards/power-bi/f1-grid-to-finish.pbix).
+<p>
+  <a href="https://app.powerbi.com/view?r=eyJrIjoiMmZmNzk1NGYtMDNlMS00MjI1LTk0Y2YtOTUxNGZhMDdlNTYwIiwidCI6ImFmMWYzNzUzLTM5MjUtNGU2Zi05NDliLTk3YzAwNzMyMDgwMyIsImMiOjEwfQ%3D%3D&pageName=1b7ec2d2977c7b0c0fc2"><img alt="View Interactive Dashboard" src="https://img.shields.io/badge/View%20Interactive%20Dashboard-Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black"></a>
+  <a href="https://github.com/hienta16/f1-grid-to-finish/raw/main/dashboards/power-bi/f1-grid-to-finish.pbix"><img alt="Download PBIX" src="https://img.shields.io/badge/Download-PBIX-16191D?style=for-the-badge&logo=powerbi&logoColor=white"></a>
+</p>
+
+**Status:** three-page report, published to the web with Power BI ([open the interactive dashboard](https://app.powerbi.com/view?r=eyJrIjoiMmZmNzk1NGYtMDNlMS00MjI1LTk0Y2YtOTUxNGZhMDdlNTYwIiwidCI6ImFmMWYzNzUzLTM5MjUtNGU2Zi05NDliLTk3YzAwNzMyMDgwMyIsImMiOjEwfQ%3D%3D&pageName=1b7ec2d2977c7b0c0fc2) — no sign-in or download needed). Report file: [`dashboards/power-bi/f1-grid-to-finish.pbix`](dashboards/power-bi/f1-grid-to-finish.pbix).
 
 > **Data cutoff: 2026 round 22, Qatar Grand Prix (29 Nov 2026).** The 2026 season is **incomplete**: round 23 (Abu Dhabi, 6 Dec 2026) had not taken place. 2026 races count in wins, podiums, poles, starts and points, but 2026 has no champion yet, so titles cover 1950–2025 only. The dashboard itself does not show this label; it is documented here and in [data/README.md](data/README.md#cutoff).
 
@@ -15,6 +20,9 @@
 | 3. **Drivers — 1950–2026** | Same layout by driver, plus a driver filter, portraits on the podium and places gained since 2000 in the head-to-head | Who are the most successful drivers on titles, wins, podiums, poles and starts? |
 
 ## Screenshots
+
+Static views of the three pages. For the live version use **View Interactive Dashboard** above.
+
 
 ![Page 1 — Grid to Finish, 2025–2026](assets/screenshots/page-1-grid-to-finish.png)
 
@@ -124,7 +132,7 @@ Page 1 covers 2025 and 2026 to round 22. Pages 2–3 cover 1950 to 2026 round 22
 - **2026 is incomplete.** Data ends at round 22 (Qatar GP). Page 1's 2026 figures and the 2026 column of the history trends are season-to-date, and 2026 counts in wins, podiums, poles and starts but not in titles. The model keeps a `Data Cutoff` measure ("… · 2026 season in progress") for anyone who wants to show it on a page.
 - **Places gained since 2000 only on Page 3.** Before 2000 between 3% and 13% of results per decade have grid 0 (unknown grid or pit-lane start), against 0.2–1.8% since, so the head-to-head shows grid-to-finish change for 2000 onwards only.
 - **Photos are representative.** The podium shows the team's 2026 (or 2025) car, not the car that won the historical races, and portraits exist only for leading drivers; other podium places show no photo.
-- **Photo credits are not on every page.** Page 3 shows the portrait credits; car photo credits (Pages 1–2) are kept in [assets/credits.md](assets/credits.md) and in the attribution file next to the PBIX.
+- **Photo credits are not on the dashboard.** Car photo and portrait credits are kept in [assets/credits.md](assets/credits.md) and in the attribution file next to the PBIX; this README, which links the online dashboard, points to them.
 - **Font.** Montserrat renders only where it is installed; elsewhere Power BI falls back to Segoe UI.
 
 ## Repository structure

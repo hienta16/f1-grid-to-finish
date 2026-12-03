@@ -1,6 +1,6 @@
 # Attribution for f1-grid-to-finish.pbix
 
-Keep this file (and [LICENSE.md](../../LICENSE.md)) with the PBIX whenever it is shared. The report embeds the data and photos below; the dashboard pages do not show every credit.
+Keep this file (and [LICENSE.md](../../LICENSE.md)) with the PBIX whenever it is shared. The report embeds the data and photos below; the dashboard pages do not show the credits. The same report is published online: [interactive dashboard](https://app.powerbi.com/view?r=eyJrIjoiMmZmNzk1NGYtMDNlMS00MjI1LTk0Y2YtOTUxNGZhMDdlNTYwIiwidCI6ImFmMWYzNzUzLTM5MjUtNGU2Zi05NDliLTk3YzAwNzMyMDgwMyIsImMiOjEwfQ%3D%3D&pageName=1b7ec2d2977c7b0c0fc2).
 
 **Report:** © 2026 Hien Minh Ta, F1 Grid to Finish — [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Non-commercial.
 

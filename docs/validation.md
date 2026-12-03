@@ -127,6 +127,19 @@ Expected values from an independent script (`csv` module only, no Power BI); the
 | 2026 status | 22 races, last R22 Qatar GP, no 2026 champion → "2026 season in progress" in the header | Pass |
 | Shared drives | 85 (race, driver) pairs with two rows (1950–1978); 3,534 podium rows = 3,512 podium cars | Pass |
 
+### Published report (Power BI publish to web, checked 2026-12-03)
+
+Opened the public link in a fresh browser profile with no sign-in.
+
+| Check | Result |
+| --- | --- |
+| Opens without sign-in or download | Pass |
+| Page navigator: Grid to Finish → Constructors → Drivers | Pass, 3 of 3 pages |
+| Page 1 default (2026 · Ferrari): points / pole-to-win / places gained / positions moved / Grands Prix | 470 / 0.0% (0 of 1 poles) / +0.44 / 1.90 / 22 — matches the model |
+| Page 1 season slicer → 2025 | Team tiles switch to the 2025 Top 5 (Williams appears); Ferrari 360 / 0 of 1 / +1.48 / 2.71 / 24; car photo switches to the SF-25 |
+| Page 2: KPIs, podium, head-to-head, ranking, trend | 1,171 / 1,171 / 3,512 / 1,171; Ferrari 250 · McLaren 206 · Mercedes 144; Ferrari vs McLaren tiles as above; car photos shown |
+| Page 3: podium portraits, head-to-head, ranking | Hamilton 106 · M. Schumacher 91 · Verstappen 75 with portraits; head-to-head and places gained (+0.80 / +1.31) as above |
+
 ### Reference files
 
 | Check | Result |

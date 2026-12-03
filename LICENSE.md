@@ -35,7 +35,7 @@ Changes made in this project: car photos had their backgrounds removed and were 
 
 ## 4. Sharing the PBIX
 
-The PBIX embeds third-party photos and Jolpica-F1 data, and the dashboard pages do not show every photo credit. Whenever the PBIX is distributed, include [`dashboards/power-bi/ATTRIBUTION.md`](dashboards/power-bi/ATTRIBUTION.md) (data sources and full image credits) and this LICENSE.md with it.
+The PBIX embeds third-party photos and Jolpica-F1 data, and the dashboard pages do not show the photo credits. Whenever the PBIX is distributed, include [`dashboards/power-bi/ATTRIBUTION.md`](dashboards/power-bi/ATTRIBUTION.md) (data sources and full image credits) and this LICENSE.md with it. The same report is published to the web with Power BI (link in the [README](README.md)); its credits are given in this repository.
 
 ## 5. Font
 

@@ -8,7 +8,7 @@ The report has three pages at 1280 × 720, built with native Power BI visuals an
 | 2. Constructors | Which teams have won the most, and when were they dominant? | 1950–2026, grouped by Constructor Brand |
 | 3. Drivers | Who are the most successful drivers? | 1950–2026 |
 
-Screenshots: [README](../README.md#screenshots).
+Screenshots: [README](../README.md#screenshots). Live report: [interactive dashboard (Power BI, publish to web)](https://app.powerbi.com/view?r=eyJrIjoiMmZmNzk1NGYtMDNlMS00MjI1LTk0Y2YtOTUxNGZhMDdlNTYwIiwidCI6ImFmMWYzNzUzLTM5MjUtNGU2Zi05NDliLTk3YzAwNzMyMDgwMyIsImMiOjEwfQ%3D%3D&pageName=1b7ec2d2977c7b0c0fc2). Online, viewers without Montserrat see Segoe UI.
 
 ## Design system
 
@@ -50,14 +50,14 @@ Montserrat, in five weights. Power BI does not embed fonts: Montserrat shows whe
 | KPI values | Montserrat Bold | 15–24 pt |
 | Chart titles | Montserrat SemiBold | 11 pt |
 | Navigation, filters, data labels | Montserrat Medium | 8.5–9.5 pt |
-| Axis labels, supporting text, portrait credits | Montserrat Regular | 6–8.5 pt |
+| Axis labels, supporting text | Montserrat Regular | 6–8.5 pt |
 
 ### Layout and components
 
 - **Grid:** 16 px outer margins and 8–12 px gutters. Header band (48 px), filters, a big-number KPI row and two rows of content.
 - **Cards:** `#1B1C24`, 1 px border, 4 px radius, no shadow. KPI cards have a 3 px accent bar in the team colour.
 - **Charts:** labels on the bars instead of a value axis, axes start at zero, sample sizes in tooltips.
-- **Minimal text:** titles, labels, selectors and values. Portrait credits appear on Page 3; car photo credits, the data cutoff and all explanations live in this repository ([credits](../assets/credits.md), [ATTRIBUTION.md](../dashboards/power-bi/ATTRIBUTION.md)).
+- **Minimal text:** titles, labels, selectors and values. Photo credits, the data cutoff and all explanations live in this repository ([credits](../assets/credits.md), [ATTRIBUTION.md](../dashboards/power-bi/ATTRIBUTION.md)).
 
 ## Page 1 — Grid to Finish (2025–2026)
 
@@ -77,7 +77,7 @@ The team tiles change only the hero, stripe and KPI row; all five charts ignore 
 | --- | --- |
 | Filters | **Season range** (first and last season, on `Seasons[Season]` so titles follow it) · **Race Type** tiles (Grand Prix, Indianapolis 500) · **Constructor** dropdown · **Driver** dropdown (Page 3). None selected = all. |
 | KPI row | Grand Prix starts · Wins · Podiums · Pole positions for the current filters, accent in the selected team's colour. |
-| Podium | Three cards (2nd, 1st raised, 3rd) for the Top 3 by wins: name, team-colour bar, photo (Page 2: the team's 2026 car, or 2025; Page 3: portrait with its credit), wins and place. |
+| Podium | Three cards (2nd, 1st raised, 3rd) for the Top 3 by wins: name, team-colour bar, photo (Page 2: the team's 2026 car, or 2025; Page 3: portrait), wins and place. |
 | Head-to-head | Two single-select dropdowns, each above its own tiles with a team-colour bar: Titles, Wins, Podiums, Pole positions, GP starts, Win rate, Seasons (first–last), plus Places gained (2000+) on Page 3. Default Ferrari vs McLaren, Hamilton vs M. Schumacher. |
 | Ranking | Metric tiles (Titles, Wins, Podiums, Poles, Starts) switch a Top 10 bar chart through a field parameter; bars in team colours. |
 | Trend | **Share of races won by season**: stacked columns for the Top 6 brands / Top 5 drivers by wins, in team colours. Each era shows as a block of one colour. |
