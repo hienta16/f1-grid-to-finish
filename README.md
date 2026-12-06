@@ -2,6 +2,7 @@
 
 <p>
   <a href="https://app.powerbi.com/view?r=eyJrIjoiMmZmNzk1NGYtMDNlMS00MjI1LTk0Y2YtOTUxNGZhMDdlNTYwIiwidCI6ImFmMWYzNzUzLTM5MjUtNGU2Zi05NDliLTk3YzAwNzMyMDgwMyIsImMiOjEwfQ%3D%3D&pageName=1b7ec2d2977c7b0c0fc2"><img alt="View Interactive Dashboard" src="https://img.shields.io/badge/View%20Interactive%20Dashboard-Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black"></a>
+  
   <a href="https://github.com/hienta16/f1-grid-to-finish/raw/main/dashboards/power-bi/f1-grid-to-finish.pbix"><img alt="Download PBIX" src="https://img.shields.io/badge/Download-PBIX-16191D?style=for-the-badge&logo=powerbi&logoColor=white"></a>
 </p>
 
