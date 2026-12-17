@@ -4,6 +4,8 @@ Expected values were calculated independently from the CSV files in Python. They
 
 ## Source checks (2026-12-02)
 
+The integration checks below are printed by [`scripts/update_from_jolpica.py`](../scripts/update_from_jolpica.py) and stored in `data/current/manifest.json`.
+
 | Check | Result |
 | --- | --- |
 | Original Kaggle files unchanged | Pass: SHA-256 identical for all 20 files |
@@ -28,6 +30,8 @@ Observations that shaped the Page 1 rules:
 - 142 of 963 results (15%) are unclassified.
 
 ## Page 1 model checks
+
+The Page 1 headline figures in the README are re-checked by [`scripts/check_page1.py`](../scripts/check_page1.py), added in December 2026.
 
 The rows marked Pass were checked on 2026-12-02 with DAX, when the model held 2025–26 only. The regression row under [Historical model](#historical-model) repeats them on the full-history model.
 
@@ -62,7 +66,7 @@ The rows marked Pass were checked on 2026-12-02 with DAX, when the model held 20
 
 ## Historical model
 
-Scope: `data/current`, 1950 – 2026 R22, all race types unless stated. Constructors are grouped by Constructor Brand. Every expected value is an assertion in an independent Python script, and all of them pass.
+Scope: `data/current`, 1950 – 2026 R22, all race types unless stated. Constructors are grouped by Constructor Brand. Every expected value is an assertion in [`scripts/validate_history.py`](../scripts/validate_history.py) (pandas), and all of them pass.
 
 ### Model and totals
 
@@ -109,7 +113,7 @@ Scope: `data/current`, 1950 – 2026 R22, all race types unless stated. Construc
 
 ### Pages 2–3 (v5): KPIs, podium and filters
 
-Expected values from an independent script (`csv` module only, no Power BI); the 19 values shared with the tables above all matched. The Power BI column was checked with DAX on the refreshed v5 model.
+Expected values from [`scripts/validate_v5.py`](../scripts/validate_v5.py) (`csv` module only, no Power BI; output in [expected-values.md](expected-values.md)); the 19 values shared with the tables above all matched. The Power BI column was checked with DAX on the refreshed v5 model.
 
 | Check | Expected | Power BI |
 | --- | --- | --- |

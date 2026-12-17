@@ -1,0 +1,3 @@
+# Python 3.10+. Every script uses the standard library only,
+# except scripts/validate_history.py, which needs pandas.
+pandas>=2.0

@@ -1,10 +1,17 @@
-# Local data and generated extracts — verify redistribution rights before publishing
-data/raw/
-data/jolpica/
-data/current/
+# Kaggle tables the pipeline does not use
+data/raw/constructor_results.csv
+data/raw/lap_times.csv
+data/raw/pit_stops.csv
+data/raw/practice_results.csv
+data/raw/qualifying.csv
+data/raw/seasons.csv
+data/raw/sprint_results.csv
+data/raw/tire_stints.csv
+data/raw/weather.csv
+# Older processed output, no longer used by the report
 data/processed/
 *.zip
-# Secrets and editor artefacts
+# Secrets and editor files
 .env
 .env.*
 !.env.example

@@ -10,7 +10,7 @@ Keep this file (and [LICENSE.md](../../LICENSE.md)) with the PBIX whenever it is
 
 | Source | Use | Licence |
 | --- | --- | --- |
-| [Formula 1 World Championship (1950–2026)](https://www.kaggle.com/datasets/atharvranjan/formula-1-world-championship-1950-present), Atharv Ranjan, Kaggle v9 | Races to 2026 round 15, final standings for titles | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Formula 1 World Championship (1950–2026)](https://www.kaggle.com/datasets/atharvranjan/formula-1-world-championship-1950-present), Atharv Ranjan, Kaggle v9 | Races to 2026 round 15, final standings for titles | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) as stated by the publisher; its 2025–2026 rows come from Jolpica-F1 |
 | [Jolpica-F1 API](https://github.com/jolpica/jolpica-f1), Jolpica-F1 contributors | 2026 rounds 16–22, cross-checks | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 
 ## Car photos (Pages 1–2)

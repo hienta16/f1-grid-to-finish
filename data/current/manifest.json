@@ -1,0 +1,920 @@
+{
+ "run_at_utc": "2026-12-01T22:07:51Z",
+ "sources": {
+  "kaggle_snapshot": "D:/f1-grid-to-finish/data/raw",
+  "jolpica_api": "https://api.jolpi.ca/ergast/f1",
+  "jolpica_license": "CC BY-NC-SA 4.0"
+ },
+ "seasons": [
+  2025,
+  2026
+ ],
+ "latest_race_included": "2026 R22 Qatar Grand Prix (2026-11-29)",
+ "appended": {
+  "races": 7,
+  "results": 154
+ },
+ "appended_races": [
+  "2026 R16 Bahrain Grand Prix in Malaysia 2026-10-04 (raceId 1184, 22 results)",
+  "2026 R17 Singapore Grand Prix 2026-10-11 (raceId 1185, 22 results)",
+  "2026 R18 United States Grand Prix 2026-10-25 (raceId 1186, 22 results)",
+  "2026 R19 Mexico City Grand Prix 2026-11-01 (raceId 1187, 22 results)",
+  "2026 R20 Brazilian Grand Prix 2026-11-08 (raceId 1188, 22 results)",
+  "2026 R21 Las Vegas Grand Prix 2026-11-22 (raceId 1189, 22 results)",
+  "2026 R22 Qatar Grand Prix 2026-11-29 (raceId 1190, 22 results)"
+ ],
+ "new_entities": [
+  "driver rafael_camara -> 881"
+ ],
+ "cross_check_existing": [
+  {
+   "season": 2025,
+   "round": 1,
+   "race": "Australian Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 2,
+   "race": "Chinese Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 3,
+   "race": "Japanese Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 4,
+   "race": "Bahrain Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 5,
+   "race": "Saudi Arabian Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 6,
+   "race": "Miami Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 7,
+   "race": "Emilia Romagna Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 8,
+   "race": "Monaco Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 9,
+   "race": "Spanish Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 10,
+   "race": "Canadian Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 11,
+   "race": "Austrian Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 12,
+   "race": "British Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 13,
+   "race": "Belgian Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 14,
+   "race": "Hungarian Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 15,
+   "race": "Dutch Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 16,
+   "race": "Italian Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 17,
+   "race": "Azerbaijan Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 18,
+   "race": "Singapore Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 19,
+   "race": "United States Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 20,
+   "race": "Mexico City Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 21,
+   "race": "São Paulo Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 22,
+   "race": "Las Vegas Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 23,
+   "race": "Qatar Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2025,
+   "round": 24,
+   "race": "Abu Dhabi Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2026,
+   "round": 1,
+   "race": "Australian Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2026,
+   "round": 2,
+   "race": "Chinese Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2026,
+   "round": 3,
+   "race": "Japanese Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2026,
+   "round": 4,
+   "race": "Miami Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2026,
+   "round": 5,
+   "race": "Canadian Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2026,
+   "round": 6,
+   "race": "Monaco Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2026,
+   "round": 7,
+   "race": "Barcelona Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2026,
+   "round": 8,
+   "race": "Austrian Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2026,
+   "round": 9,
+   "race": "British Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2026,
+   "round": 10,
+   "race": "Belgian Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2026,
+   "round": 11,
+   "race": "Hungarian Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2026,
+   "round": 12,
+   "race": "Dutch Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2026,
+   "round": 13,
+   "race": "Italian Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2026,
+   "round": 14,
+   "race": "Spanish Grand Prix",
+   "differences": []
+  },
+  {
+   "season": 2026,
+   "round": 15,
+   "race": "Azerbaijan Grand Prix",
+   "differences": []
+  }
+ ],
+ "race_checks": [
+  {
+   "season": 2025,
+   "round": 1,
+   "race": "Australian Grand Prix",
+   "date": "2025-03-16",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 2,
+   "race": "Chinese Grand Prix",
+   "date": "2025-03-23",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 3,
+   "race": "Japanese Grand Prix",
+   "date": "2025-04-06",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 4,
+   "race": "Bahrain Grand Prix",
+   "date": "2025-04-13",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 5,
+   "race": "Saudi Arabian Grand Prix",
+   "date": "2025-04-20",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 6,
+   "race": "Miami Grand Prix",
+   "date": "2025-05-04",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 7,
+   "race": "Emilia Romagna Grand Prix",
+   "date": "2025-05-18",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 8,
+   "race": "Monaco Grand Prix",
+   "date": "2025-05-25",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 9,
+   "race": "Spanish Grand Prix",
+   "date": "2025-06-01",
+   "rows": 19,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 10,
+   "race": "Canadian Grand Prix",
+   "date": "2025-06-15",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 11,
+   "race": "Austrian Grand Prix",
+   "date": "2025-06-29",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 12,
+   "race": "British Grand Prix",
+   "date": "2025-07-06",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 13,
+   "race": "Belgian Grand Prix",
+   "date": "2025-07-27",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 14,
+   "race": "Hungarian Grand Prix",
+   "date": "2025-08-03",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 15,
+   "race": "Dutch Grand Prix",
+   "date": "2025-08-31",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 16,
+   "race": "Italian Grand Prix",
+   "date": "2025-09-07",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 17,
+   "race": "Azerbaijan Grand Prix",
+   "date": "2025-09-21",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 18,
+   "race": "Singapore Grand Prix",
+   "date": "2025-10-05",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 19,
+   "race": "United States Grand Prix",
+   "date": "2025-10-19",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 20,
+   "race": "Mexico City Grand Prix",
+   "date": "2025-10-26",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 21,
+   "race": "São Paulo Grand Prix",
+   "date": "2025-11-09",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 22,
+   "race": "Las Vegas Grand Prix",
+   "date": "2025-11-23",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 23,
+   "race": "Qatar Grand Prix",
+   "date": "2025-11-30",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2025,
+   "round": 24,
+   "race": "Abu Dhabi Grand Prix",
+   "date": "2025-12-07",
+   "rows": 20,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2026,
+   "round": 1,
+   "race": "Australian Grand Prix",
+   "date": "2026-03-08",
+   "rows": 22,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2026,
+   "round": 2,
+   "race": "Chinese Grand Prix",
+   "date": "2026-03-15",
+   "rows": 22,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2026,
+   "round": 3,
+   "race": "Japanese Grand Prix",
+   "date": "2026-03-29",
+   "rows": 22,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2026,
+   "round": 4,
+   "race": "Miami Grand Prix",
+   "date": "2026-05-03",
+   "rows": 22,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2026,
+   "round": 5,
+   "race": "Canadian Grand Prix",
+   "date": "2026-05-24",
+   "rows": 22,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2026,
+   "round": 6,
+   "race": "Monaco Grand Prix",
+   "date": "2026-06-07",
+   "rows": 22,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2026,
+   "round": 7,
+   "race": "Barcelona Grand Prix",
+   "date": "2026-06-14",
+   "rows": 22,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2026,
+   "round": 8,
+   "race": "Austrian Grand Prix",
+   "date": "2026-06-28",
+   "rows": 22,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2026,
+   "round": 9,
+   "race": "British Grand Prix",
+   "date": "2026-07-05",
+   "rows": 22,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2026,
+   "round": 10,
+   "race": "Belgian Grand Prix",
+   "date": "2026-07-19",
+   "rows": 22,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2026,
+   "round": 11,
+   "race": "Hungarian Grand Prix",
+   "date": "2026-07-26",
+   "rows": 22,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2026,
+   "round": 12,
+   "race": "Dutch Grand Prix",
+   "date": "2026-08-23",
+   "rows": 22,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2026,
+   "round": 13,
+   "race": "Italian Grand Prix",
+   "date": "2026-09-06",
+   "rows": 22,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2026,
+   "round": 14,
+   "race": "Spanish Grand Prix",
+   "date": "2026-09-13",
+   "rows": 22,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2026,
+   "round": 15,
+   "race": "Azerbaijan Grand Prix",
+   "date": "2026-09-26",
+   "rows": 22,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2026,
+   "round": 16,
+   "race": "Bahrain Grand Prix in Malaysia",
+   "date": "2026-10-04",
+   "rows": 22,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2026,
+   "round": 17,
+   "race": "Singapore Grand Prix",
+   "date": "2026-10-11",
+   "rows": 22,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2026,
+   "round": 18,
+   "race": "United States Grand Prix",
+   "date": "2026-10-25",
+   "rows": 22,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2026,
+   "round": 19,
+   "race": "Mexico City Grand Prix",
+   "date": "2026-11-01",
+   "rows": 22,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2026,
+   "round": 20,
+   "race": "Brazilian Grand Prix",
+   "date": "2026-11-08",
+   "rows": 22,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2026,
+   "round": 21,
+   "race": "Las Vegas Grand Prix",
+   "date": "2026-11-22",
+   "rows": 22,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  },
+  {
+   "season": 2026,
+   "round": 22,
+   "race": "Qatar Grand Prix",
+   "date": "2026-11-29",
+   "rows": 22,
+   "unique_drivers": true,
+   "grid1": 1,
+   "grid0": 0,
+   "winners": 1,
+   "order_ok": true,
+   "points": 101.0,
+   "classified_iff_numeric": true
+  }
+ ],
+ "output_sha256": {
+  "races": "06993bb0cecd432f7f09126b909572678b0103bde281fbd834a27a21cd37f443",
+  "results": "88c2087bb1865a7218c42189210b7ccb85e83126e6e95e154d66594d97bfee03",
+  "drivers": "92cbc6a63e9a5d782a87f698a8f1d512230a370969fbcb89150cdf483097ffbe",
+  "constructors": "14f50388037c219e974cec83a07d03433a0c5630f0ca6e965942ba8b51fea52e",
+  "circuits": "42cb2e6c5e7456d9e54be6c2f3d04c3e3bd5115d1c38ab31d9ce9ca5ab2de587",
+  "status": "185fb25ded7303eab88df0d98f19611b708261f4b242a94ecf7040f34d35ceca"
+ },
+ "raw_sha256_unchanged": true
+}

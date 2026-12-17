@@ -1,22 +1,20 @@
-# Data source
+# Data
 
-Source data is kept locally and is **not committed** (see `.gitignore`). Only the small derived lookups in `data/reference/` are committed.
-
-| Folder | Content | Committed? | Edited? |
-| --- | --- | --- | --- |
-| `data/raw/` | Original Kaggle download (version 9) | No | Never |
-| `data/jolpica/` | Raw JSON responses from the Jolpica-F1 API (2025 and 2026 schedules and results) | No | Never |
-| `data/current/` | Kaggle tables (1950 onwards) plus the newer races from Jolpica, appended in the same format, plus a copy of the `data/reference/` files. **Power BI reads only this folder** (one folder = one privacy setting). | No | Regenerated on update |
-| `data/reference/` | Champion lists and the constructor brand lookup (source of truth, copied into `data/current/` on update) | Yes | Appended once per season |
-
-## Sources and licenses
-
-| Source | What it provides | License |
+| Folder | What it holds | Changed by the pipeline? |
 | --- | --- | --- |
-| [Formula 1 World Championship (1950–2026)](https://www.kaggle.com/datasets/atharvranjan/formula-1-world-championship-1950-present), Atharv Ranjan, Kaggle v9 (2026-10-04) | All races up to 2026 round 15; official final standings used for titles | CC0 |
+| `raw/` | The Kaggle v9 tables the pipeline uses (races, results, drivers, constructors, circuits, status, driver and constructor standings) plus the publisher's README, SCHEMA and CHANGELOG | Never |
+| `jolpica/` | Raw JSON responses from the Jolpica-F1 API: 2025 and 2026 schedules and results, 12 requests | Never (cache) |
+| `current/` | Kaggle tables with the missing 2026 races appended in the same format, plus a copy of `reference/`. Power BI reads only this folder. `manifest.json` records the run, the checks and output hashes. | Rebuilt |
+| `reference/` | Champion lists and the constructor brand lookup | Rebuilt once per season |
+
+Unused Kaggle tables (lap times, pit stops, qualifying, sprint results, practice, tyre stints, weather, seasons, constructor results) are left out.
+
+| Source | Provides | Licence |
+| --- | --- | --- |
+| [Formula 1 World Championship (1950–2026)](https://www.kaggle.com/datasets/atharvranjan/formula-1-world-championship-1950-present), Atharv Ranjan, Kaggle v9 (2026-10-04) | All races up to 2026 round 15; official final standings used for titles | CC0 as published; redistributed here under CC BY-NC-SA 4.0 because its newest rows come from Jolpica-F1 ([details](../LICENSE.md#1-data)) |
 | [Jolpica-F1 API](https://github.com/jolpica/jolpica-f1) (successor of the Ergast API) | 2026 rounds 16–22; cross-check of 2025 and 2026 rounds 1–15 | CC BY-NC-SA 4.0 |
 
-Because part of the data comes from Jolpica-F1, this project and any data it shares are **non-commercial** and keep the same CC BY-NC-SA 4.0 terms. Jolpica-F1 is volunteer-run; API requests were limited to 12, well under its rate limits.
+Everything in this folder is shared for non-commercial use only. Jolpica-F1 is volunteer-run, so the update script waits 1.5 s between requests and reuses cached responses.
 
 ## Cutoff
 
@@ -59,20 +57,26 @@ Any constructor that is not in the file keeps its recorded name as its brand.
 
 ## How the update was built
 
-1. Checked for a newer snapshot first. Kaggle v9 and the publisher's GitHub mirror both stop at round 15–16, and the mirror's round 16 is marked provisional.
-2. Requested the 2025 and 2026 schedules and results from Jolpica-F1, then cached the responses.
-3. Kept every Kaggle row unchanged (byte-identical) and appended only the races that were missing (2026 rounds 16–22: 7 races, 154 results, 1 new driver). IDs follow the publisher's rules: drivers, teams and circuits are matched by their reference name, statuses by text, and new entities get the next free number.
-4. Cross-checked the 39 races present in both sources (2025 and 2026 rounds 1–15): grid, finishing order, laps and points matched in all of them.
-5. For round 16, the official Jolpica result replaces the publisher's provisional hand entry. They differ in 3 drivers' status, and George Russell is officially classified 20th.
+[`scripts/update_from_jolpica.py`](../scripts/update_from_jolpica.py) does the following:
+
+1. Reads the Kaggle tables and the Jolpica responses (downloading them only if they are not cached).
+2. Keeps every Kaggle row unchanged and appends only the races Kaggle does not have: 2026 rounds 16–22, 154 results and 1 new driver.
+3. Maps IDs the way the Kaggle publisher does: drivers, teams and circuits by their reference name (Jolpica `driverId` = Kaggle `driverRef`), statuses by text. New entities get the next free number.
+4. Cross-checks the 39 races present in both sources. Grid, finishing order, laps and points matched in all of them.
+5. Checks keys and race-level rules (one pole, one winner, finishing order 1..n) and writes `manifest.json`.
+
+Before this, I checked for a newer snapshot: Kaggle v9 and the publisher's GitHub mirror both stop at round 15–16, and the mirror's round 16 was marked provisional.
+
+[`scripts/build_reference.py`](../scripts/build_reference.py) builds the three reference files from the final standings.
 
 ## Updating after a new race
 
-Re-run the update with fresh API data. New races are appended to `data/current/`, the rest stays unchanged, and the validation checks repeat. Then click **Refresh** in Power BI. The model has no fixed round or race count, so new rounds appear automatically on every page.
+Run the update with `--refresh`, then click **Refresh** in Power BI. New rounds appear on every page; the model has no fixed race count.
 
 | When | Action |
 | --- | --- |
-| After the final round of a season | Append that season's champions to `driver_champions.csv` and `constructor_champions.csv` by hand. The Kaggle standings stop at 2026 round 15, so they cannot be used for 2026. |
-| A new `<chassis>-<engine>` name appears | Add one row to `constructor_brands.csv`. Other new names need no action. |
+| After the final round of a season | Add that season's champions to `driver_champions.csv` and `constructor_champions.csv` by hand. The Kaggle standings stop at 2026 round 15, so `build_reference.py` cannot produce 2026. |
+| A new `<chassis>-<engine>` name appears | Add one row to `constructor_brands.csv`. |
 
 ## Known source issues
 
@@ -88,7 +92,7 @@ Re-run the update with fresh API data. New races are appended to `data/current/`
   How each one is handled: [validation](../docs/validation.md#data-observations).
 
 <details>
-<summary>SHA-256 of the original Kaggle files (data/raw)</summary>
+<summary>SHA-256 of the original Kaggle download (all 20 files; only the used ones are in this repo)</summary>
 
 ```text
 fa0ecd91119dd8d11b9d53aae1623fd512f4fef255b2907595bec02d0bb9e10b  CHANGELOG.md

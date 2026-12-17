@@ -51,7 +51,20 @@ On Page 1 the distinct members in scope are 46 races, 26 drivers, 12 constructor
 
 ## Relationships
 
-All relationships are many-to-one, single direction and active.
+All relationships are many-to-one, single direction and active. Helper tables for photos and the podium have none.
+
+```mermaid
+erDiagram
+    SEASONS ||--o{ RACES : "Season"
+    SEASONS ||--o{ DRIVER_CHAMPIONS : "Season"
+    SEASONS ||--o{ CONSTRUCTOR_CHAMPIONS : "Season"
+    RACES ||--o{ RESULTS : "Race ID"
+    DRIVERS ||--o{ RESULTS : "Driver ID"
+    CONSTRUCTORS ||--o{ RESULTS : "Constructor ID"
+    FINISH_STATUS ||--o{ RESULTS : "Status ID"
+    DRIVERS ||--o{ DRIVER_CHAMPIONS : "Driver ID"
+    CONSTRUCTORS ||--o{ CONSTRUCTOR_CHAMPIONS : "Constructor ID"
+```
 
 | From (many) | To (one) |
 | --- | --- |
