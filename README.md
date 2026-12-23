@@ -10,6 +10,12 @@ A three-page Power BI report on Formula 1 results from 1950 to 2026. The first p
 
 The data runs to the 2026 Qatar Grand Prix (round 22, 29 November 2026). 2026 figures are season-to-date, and titles count completed seasons up to 2025.
 
+## Dashboard demo
+
+[![Dashboard demo: season and team selection, constructor rankings and Lewis Hamilton's record (38 s, click to play)](assets/demo/demo-preview.jpg)](assets/demo/f1-grid-to-finish-demo.mp4)
+
+A 38-second walkthrough of the published report: switching seasons and teams on Grid to Finish, the constructor rankings by titles and podiums, and Lewis Hamilton's record on the Drivers page. [Watch the MP4](assets/demo/f1-grid-to-finish-demo.mp4).
+
 ![Page 1: Grid to Finish, 2025–2026](assets/screenshots/page-1-grid-to-finish.png)
 
 ![Page 2: Constructors, 1950–2026](assets/screenshots/page-2-constructors.png)
@@ -25,13 +31,10 @@ The data runs to the 2026 Qatar Grand Prix (round 22, 29 November 2026). 2026 fi
 
 ## How the data was built
 
-```mermaid
-flowchart LR
-    A[Kaggle CSVs] --> C[Python scripts]
-    B[Jolpica-F1 API] --> C
-    C --> D[Combined CSVs]
-    D --> E[Power BI]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/data-pipeline-dark.svg">
+  <img alt="Data pipeline: Kaggle CSVs and the Jolpica-F1 API feed Python scripts (pandas), which write combined CSVs that Power BI loads" src="assets/diagrams/data-pipeline-light.svg" width="100%">
+</picture>
 
 The latest Kaggle snapshot stops at 2026 round 15. I filled in rounds 16–22 from the Jolpica-F1 API, appending rows in the Kaggle format without touching the originals, and checked the 39 races both sources cover: they matched on grid, finishing order, laps and points. Power BI then reads the combined tables from [data/current/](data/current/), and the cleaning and measures live in the PBIX.
 
